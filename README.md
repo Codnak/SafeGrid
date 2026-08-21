@@ -13,8 +13,21 @@
 
 ---
 
+## 🎥 SafeGrid Platform Video Demonstration (Team TrustMeBro)
+
+https://github.com/Codnak/SafeGrid/raw/main/VIDEO/TrustMeBro.mp4
+
+<div align="center">
+  <video src="https://github.com/Codnak/SafeGrid/raw/main/VIDEO/TrustMeBro.mp4" controls="controls" width="100%" style="max-height: 540px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+    <p>Your browser does not support HTML5 video. <a href="https://github.com/Codnak/SafeGrid/raw/main/VIDEO/TrustMeBro.mp4">Click here to download and view the video</a>.</p>
+  </video>
+</div>
+
+---
+
 ## 🌟 Overview & Architecture
 SafeGrid is a real-time smart campus emergency-response platform built as a **marketplace of independently purchasable and tradable safety modules**. Any university, corporate office, or event venue can deploy only the modules they need—from incident intake to predictive hotspot spatial intelligence—via clean, zero-friction APIs.
+
 
 ```
 SafeGrid Mesh Architecture
