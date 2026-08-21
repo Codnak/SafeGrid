@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Evidence Vault - SafeGrid Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-bright": "#f3fcf0",
+                      "surface-container": "#E7F0E5",
+                      "tertiary": "#465d81",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed": "#d5e3ff",
+                      "severity-critical": "#E63946",
+                      "on-secondary-fixed": "#001e2e",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#001c3b",
+                      "primary-fixed-dim": "#ffb3b1",
+                      "on-secondary-container": "#255f80",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#fffbff",
+                      "tertiary-fixed-dim": "#b0c8f1",
+                      "surface-container-low": "#edf6ea",
+                      "surface-dim": "#D4DDD1",
+                      "severity-medium": "#FBBF24",
+                      "background": "#f3fcf0",
+                      "severity-high": "#F59E0B",
+                      "surface-variant": "#dce5d9",
+                      "primary-container": "#db313f",
+                      "on-background": "#161d16",
+                      "outline": "#8f6f6e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#5b403f",
+                      "secondary-fixed-dim": "#98cdf2",
+                      "primary-fixed": "#ffdad8",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#5e759b",
+                      "on-surface": "#161d16",
+                      "surface-container-high": "#E2EBDF",
+                      "primary": "#b7102a",
+                      "secondary-container": "#a3d8fe",
+                      "on-primary-fixed": "#410007",
+                      "on-tertiary-fixed-variant": "#30476a",
+                      "inverse-primary": "#ffb3b1",
+                      "secondary-fixed": "#c7e7ff",
+                      "outline-variant": "#e4bebc",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#bb152c",
+                      "error": "#ba1a1a",
+                      "surface": "#f3fcf0",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#dce5d9",
+                      "on-tertiary-container": "#fefcff",
+                      "on-primary-fixed-variant": "#92001c",
+                      "inverse-on-surface": "#eaf3e7",
+                      "severity-low": "#64748B",
+                      "on-secondary-fixed-variant": "#054c6c",
+                      "inverse-surface": "#2a322b",
+                      "secondary": "#2b6485"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "pane-sidebar": "320px",
+                      "gutter-md": "16px",
+                      "unit": "4px",
+                      "margin-desktop": "24px",
+                      "gap-compact": "8px",
+                      "gap-dense": "4px",
+                      "pane-utility": "64px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-data": [
+                              "JetBrains Mono"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "title-lg": [
+                              "Inter"
+                      ],
+                      "title-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.08em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-data": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar (Utility Rail) -->
+<nav class="bg-surface-container dark:bg-surface-container-high text-secondary dark:text-secondary-fixed font-label-caps text-label-caps fixed left-0 top-0 h-full w-pane-utility border-r border-outline-variant dark:border-outline flex flex-col w-pane-utility h-full py-4 z-40 hidden md:flex">
+<div class="flex-1 flex flex-col items-center gap-6 mt-8 w-full px-2">
+<!-- Dashboard Tab -->
+<button aria-label="Dashboard" class="w-full flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-200 ease-in-out group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">dashboard</span>
+</button>
+<!-- Incidents Tab -->
+<button aria-label="Incidents" class="w-full flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-200 ease-in-out group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">warning</span>
+</button>
+<!-- Evidence Vault Tab (Active) -->
+<button aria-label="Evidence Vault" class="w-full flex flex-col items-center justify-center p-2 rounded-lg bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary transition-all duration-200 ease-in-out group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">folder_shared</span>
+</button>
+<!-- Audit Logs Tab -->
+<button aria-label="Audit Logs" class="w-full flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-200 ease-in-out group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">shield</span>
+</button>
+</div>
+<div class="flex flex-col items-center gap-4 w-full px-2 mt-auto mb-4">
+<button aria-label="Settings" class="w-full flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-200 ease-in-out group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">settings</span>
+</button>
+<button aria-label="Help" class="w-full flex flex-col items-center justify-center p-2 rounded-lg text-on-surface-variant dark:text-surface-variant hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all duration-200 ease-in-out group">
+<span class="material-symbols-outlined mb-1 group-hover:scale-110 transition-transform">help</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-pane-utility h-full overflow-hidden bg-surface-bright">
+<!-- TopNavBar (Mobile only fallback, otherwise header) -->
+<header class="w-full top-0 sticky bg-surface-bright dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-desktop h-16 z-30">
+<div class="flex items-center gap-4">
+<!-- Breadcrumb -->
+<nav class="font-body-md text-on-surface-variant flex items-center space-x-2">
+<a class="hover:text-primary transition-colors" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Incidents</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">#INC-8921</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-title-md text-primary font-semibold">Evidence Vault</span>
+</nav>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">history</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto p-margin-desktop">
+<!-- Notice Banner -->
+<div class="mb-gutter-md bg-severity-medium/10 border-l-4 border-severity-medium p-4 rounded-r-lg flex items-start">
+<span class="material-symbols-outlined text-severity-high mr-3">lock</span>
+<div>
+<h3 class="font-title-md text-on-surface font-bold">GATED EVIDENCE FILE</h3>
+<p class="font-body-sm text-on-surface-variant mt-1">Protected under Campus Privacy Protocol M4.</p>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-margin-desktop h-[calc(100%-80px)]">
+<!-- Left Column (Evidence Asset) -->
+<div class="lg:col-span-2 flex flex-col gap-gutter-md">
+<!-- Image Preview Container -->
+<div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant shadow-sm flex-1 relative flex flex-col">
+<div class="p-3 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<span class="font-label-caps text-on-surface-variant">Decrypted Upload</span>
+<div class="flex gap-2">
+<button class="p-1 rounded hover:bg-surface-variant text-on-surface-variant"><span class="material-symbols-outlined text-sm">zoom_in</span></button>
+<button class="p-1 rounded hover:bg-surface-variant text-on-surface-variant"><span class="material-symbols-outlined text-sm">download</span></button>
+</div>
+</div>
+<div class="flex-1 bg-black/5 p-4 flex items-center justify-center relative min-h-[400px]">
+<img alt="Evidence Image" class="max-w-full max-h-full object-contain drop-shadow-md rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJyz0M_8YaRXApuNgizcpg85-f8xeKvPrym-VBow9DFNP5snJ3q7D1Xnv6ThP3qa96DjDIHvz_RbCQkzP7dRCmSgf6qQ4zRb2V1PhtCDoZ_hwf3H54fWC9hS0K786-MP9CltGUOyzOj8fjpNVBMmxLoCMcrGQU7K_yCXHD4LOuMkc5oDCg5y94XZbYntPMcWUgfE5zYg0QP_AVBIiTfgDON33ksM2Tej0qkCtzK5AImWf9K8NVeA6F"/>
+</div>
+</div>
+<!-- Metadata Box -->
+<div class="bg-surface-container-low rounded-xl p-gutter-md border border-outline-variant">
+<h4 class="font-title-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-sm">info</span>
+                            File Metadata
+                        </h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1">
+<div class="font-label-caps text-on-surface-variant uppercase">SHA-256 Checksum</div>
+<div class="font-label-data text-on-surface break-all text-xs bg-surface-container p-2 rounded border border-outline-variant/50">
+                                    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                                </div>
+</div>
+<div class="space-y-1">
+<div class="font-label-caps text-on-surface-variant uppercase">File Size</div>
+<div class="font-body-md text-on-surface">2.4 MB</div>
+</div>
+<div class="space-y-1">
+<div class="font-label-caps text-on-surface-variant uppercase">Upload Timestamp</div>
+<div class="font-body-md text-on-surface">Oct 24, 2024 - 10:10:50 PM</div>
+</div>
+<div class="space-y-1">
+<div class="font-label-caps text-on-surface-variant uppercase">Reporter</div>
+<div class="font-body-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-severity-low">shield_person</span>
+                                    Anonymous (ID Shielded)
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Chain of Custody Audit Trail) -->
+<div class="lg:col-span-1 bg-surface-container rounded-xl border border-outline-variant flex flex-col h-full overflow-hidden">
+<div class="p-gutter-md border-b border-outline-variant bg-surface-container-low flex justify-between items-center sticky top-0">
+<h3 class="font-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">history</span>
+                            Chain of Custody
+                        </h3>
+</div>
+<div class="p-gutter-md overflow-y-auto flex-1 relative">
+<!-- Timeline Line -->
+<div class="absolute left-[31px] top-6 bottom-6 w-px bg-outline-variant z-0"></div>
+<div class="space-y-6 relative z-10">
+<!-- Log Entry 1 -->
+<div class="flex gap-4 items-start group">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-surface flex items-center justify-center z-10 shrink-0 mt-1">
+<span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: 'FILL' 1;">visibility</span>
+</div>
+<div class="bg-surface-bright p-3 rounded-lg border border-outline-variant shadow-sm flex-1 group-hover:border-secondary transition-colors">
+<div class="font-label-data text-secondary text-xs mb-1">10:14:02 PM</div>
+<div class="font-body-sm text-on-surface">
+<span class="font-semibold text-on-background">Chief Admin (UID: adm_01)</span> accessed image.
+                                    </div>
+</div>
+</div>
+<!-- Log Entry 2 -->
+<div class="flex gap-4 items-start group">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-surface flex items-center justify-center z-10 shrink-0 mt-1">
+<span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: 'FILL' 1;">visibility</span>
+</div>
+<div class="bg-surface-bright p-3 rounded-lg border border-outline-variant shadow-sm flex-1 group-hover:border-secondary transition-colors">
+<div class="font-label-data text-secondary text-xs mb-1">10:12:30 PM</div>
+<div class="font-body-sm text-on-surface">
+<span class="font-semibold text-on-background">Responder Dave (UID: resp_04)</span> accessed image.
+                                    </div>
+</div>
+</div>
+<!-- Log Entry 3 -->
+<div class="flex gap-4 items-start group">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary border-2 border-surface flex items-center justify-center z-10 shrink-0 mt-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">upload</span>
+</div>
+<div class="bg-surface-bright p-3 rounded-lg border border-outline-variant shadow-sm flex-1 group-hover:border-secondary transition-colors">
+<div class="font-label-data text-secondary text-xs mb-1">10:10:50 PM</div>
+<div class="font-body-sm text-on-surface">
+<span class="font-semibold text-on-background">System Intake Engine</span> uploaded file.
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
