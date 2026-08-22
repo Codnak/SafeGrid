@@ -1,0 +1,28 @@
+{
+  "name": "@safegrid/gridpulse",
+  "version": "1.0.0",
+  "description": "SafeGrid Module 2: Real-time situational mapping engine with animated severity markers and 500m geofenced alert broadcasts.",
+  "main": "index.ts",
+  "types": "types.ts",
+  "keywords": [
+    "safegrid",
+    "emergency-response",
+    "gis",
+    "leaflet",
+    "geofencing",
+    "haversine",
+    "situational-awareness",
+    "campus-safety",
+    "proximity-alerts"
+  ],
+  "author": "SafeGrid Core Team",
+  "license": "MIT",
+  "peerDependencies": {
+    "leaflet": "^1.9.4",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "@turf/turf": "^7.4.0"
+  }
+}
