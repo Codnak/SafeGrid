@@ -64,6 +64,10 @@
   padding: 0;
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
   font-family: var(--font-inter);
   background-color: var(--surface);
@@ -133,9 +137,24 @@ body {
   background: #b5c2b1;
 }
 
+html, body, #__next {
+  height: 100%;
+}
+
 .leaflet-container {
   font-family: var(--font-inter) !important;
-  background: #e7f0e5 !important;
+  background: #dde4e6 !important;
+  height: 100% !important;
+  width: 100% !important;
+}
+
+/* Ensure leaflet tiles display correctly */
+.leaflet-tile-pane {
+  opacity: 1 !important;
+}
+
+.leaflet-tile {
+  filter: none !important;
 }
 
 .leaflet-popup-content-wrapper {
