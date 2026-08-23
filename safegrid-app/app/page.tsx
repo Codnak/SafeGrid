@@ -1,193 +1,280 @@
 'use client';
-import { useEffect, useState } from 'react';
+
 import Link from 'next/link';
-import { getCampusStatus } from '../lib/modules/status';
-import { StatusAPIResponse } from '../lib/types';
+
+const modules = [
+  {
+    id: 'M1',
+    name: 'GRIDREPORT',
+    tag: 'M1: INCIDENT INTAKE & TRIAGE',
+    desc: 'Streamlined intake forms designed for panic situations. Instantly categorizes and prioritizes alerts based on severity and location.',
+    icon: '📋',
+    bg: '#fee2e2',
+    color: '#c8102e',
+    href: '/report',
+  },
+  {
+    id: 'M2',
+    name: 'GRIDPULSE',
+    tag: 'M2: LIVE MAP & ALERTS',
+    desc: 'Real-time geospatial visualization of campus activity, active incidents, and responder locations. Push mass notifications instantly.',
+    icon: '🛰️',
+    bg: '#e0f7fa',
+    color: '#1d6e7e',
+    href: '/map',
+  },
+  {
+    id: 'M3',
+    name: 'GRIDOPS',
+    tag: 'M3: DISPATCH & SLA',
+    desc: 'Automated responder routing and task management. Track resolution times to ensure strict adherence to safety SLAs.',
+    icon: '⚡',
+    bg: '#dbeafe',
+    color: '#1a56db',
+    href: '/dashboard',
+  },
+];
 
 export default function LandingPage() {
-  const [status, setStatus] = useState<StatusAPIResponse | null>(null);
-
-  useEffect(() => {
-    getCampusStatus().then(setStatus).catch(() => {});
-  }, []);
-
   return (
-    <div className="flex-1 flex flex-col justify-between">
-      {/* Main Content Canvas */}
-      <main className="max-w-[1440px] mx-auto w-full px-4 md:px-8 py-8 md:py-12 flex flex-col gap-12">
-        {/* Hero Section */}
-        <section className="flex flex-col items-start gap-6 mt-4">
-          <div className="flex flex-col gap-3">
-            <div className="inline-flex items-center gap-2 bg-[#edf6ea] border border-[#dce5d9] rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#2b6485] w-fit">
-              <span className="material-symbols-outlined text-[16px]">verified_user</span>
-              <span>Autonomous Smart Campus Incident & Response Mesh</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#161d16] leading-[1.15]">
-              Report. Route. Resolve.<br />
-              <span className="text-[#b7102a]">In seconds.</span>
-            </h1>
-            <p className="text-base md:text-lg text-[#5b403f] max-w-2xl font-normal leading-relaxed">
-              The modular campus emergency-response operating system. Built for instant triage, real-time spatial intelligence, and SLA-guaranteed responder dispatch.
-            </p>
-          </div>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--bg)' }}>
+      {/* ─── TOP NAV ────────────────────────────────────────────── */}
+      <header style={{
+        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
+        background: 'var(--card)', borderBottom: '1px solid var(--border)',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        padding: '0 32px', height: '64px',
+        boxShadow: 'var(--shadow-sm)',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <span style={{ fontSize: '22px' }}>🛡️</span>
+          <span style={{ fontWeight: 800, fontSize: '1.15rem', color: 'var(--navy)' }}>SafeGrid</span>
+        </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row w-full gap-3 mt-2 max-w-2xl">
-            <Link
-              href="/report"
-              className="flex items-center justify-center gap-2.5 w-full bg-[#E63946] hover:bg-[#b7102a] text-white py-4 px-6 rounded-xl font-semibold text-base shadow-sm active:scale-98 transition-all group btn-pulse"
-            >
-              <span className="material-symbols-outlined group-hover:scale-110 transition-transform">campaign</span>
-              <span>Report Incident</span>
-            </Link>
-            <Link
-              href="/map"
-              className="flex items-center justify-center gap-2.5 w-full bg-[#2b6485] hover:bg-[#1f4c65] text-white py-4 px-6 rounded-xl font-semibold text-base shadow-sm active:scale-98 transition-all group"
-            >
-              <span className="material-symbols-outlined group-hover:scale-110 transition-transform">map</span>
-              <span>View Live Map</span>
-            </Link>
-            <Link
-              href="/dashboard"
-              className="flex items-center justify-center gap-2.5 w-full bg-[#ffffff] border-2 border-[#8f6f6e]/30 hover:border-[#b7102a] text-[#161d16] hover:text-[#b7102a] py-4 px-6 rounded-xl font-semibold text-base active:scale-98 transition-all group"
-            >
-              <span className="material-symbols-outlined group-hover:scale-110 transition-transform">security</span>
-              <span>Responder Portal</span>
-            </Link>
-          </div>
-        </section>
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: '8px',
+          background: 'var(--surface-2)', borderRadius: '99px',
+          padding: '5px 14px', border: '1px solid var(--border)',
+        }}>
+          <span className="status-dot live" />
+          <span style={{ fontSize: '0.8rem', color: 'var(--text-2)', fontWeight: 500 }}>Campus is Safe</span>
+        </div>
 
-        {/* Feature Modules (Bento Grid Style) */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Card 1 */}
-          <Link
-            href="/report"
-            className="bg-[#ffffff] p-6 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-[#e4bebc]/50 hover:border-[#b7102a]/50 hover:shadow-md transition-all flex flex-col gap-3 group"
-          >
-            <div className="flex items-center justify-between">
-              <div className="bg-[#e2ebdf] p-2.5 rounded-xl text-[#2b6485] group-hover:bg-[#ffdad8] group-hover:text-[#b7102a] transition-colors">
-                <span className="material-symbols-outlined">edit_document</span>
-              </div>
-              <span className="font-mono text-[11px] font-bold text-[#5b403f] bg-[#edf6ea] px-2.5 py-1 rounded-full uppercase tracking-wider">
-                M1 · Triage
-              </span>
-            </div>
-            <h3 className="font-mono text-xs font-bold text-[#5b403f] uppercase tracking-wider">
-              GridReport
-            </h3>
-            <p className="text-sm text-[#161d16] font-medium leading-normal">
-              Sub-30s triage with instant keyword severity scoring &amp; GPS-tagged incident intake.
-            </p>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <Link href="/status" style={{ fontSize: '0.875rem', color: 'var(--text-2)', fontWeight: 500 }}>
+            Status
           </Link>
-
-          {/* Card 2 */}
-          <Link
-            href="/map"
-            className="bg-[#ffffff] p-6 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-[#e4bebc]/50 hover:border-[#2b6485]/50 hover:shadow-md transition-all flex flex-col gap-3 group"
-          >
-            <div className="flex items-center justify-between">
-              <div className="bg-[#e2ebdf] p-2.5 rounded-xl text-[#2b6485] group-hover:bg-[#c7e7ff] transition-colors">
-                <span className="material-symbols-outlined">explore</span>
-              </div>
-              <span className="font-mono text-[11px] font-bold text-[#5b403f] bg-[#edf6ea] px-2.5 py-1 rounded-full uppercase tracking-wider">
-                M2 · Spatial
-              </span>
-            </div>
-            <h3 className="font-mono text-xs font-bold text-[#5b403f] uppercase tracking-wider">
-              GridPulse
-            </h3>
-            <p className="text-sm text-[#161d16] font-medium leading-normal">
-              Real-time situational map, proximity alerts, and 500m geofenced emergency broadcasts.
-            </p>
+          <Link href="/marketplace" style={{ fontSize: '0.875rem', color: 'var(--text-2)', fontWeight: 500 }}>
+            Marketplace
           </Link>
-
-          {/* Card 3 */}
-          <Link
-            href="/dashboard"
-            className="bg-[#ffffff] p-6 rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-[#e4bebc]/50 hover:border-[#465d81]/50 hover:shadow-md transition-all flex flex-col gap-3 group"
-          >
-            <div className="flex items-center justify-between">
-              <div className="bg-[#e2ebdf] p-2.5 rounded-xl text-[#2b6485] group-hover:bg-[#d5e3ff] transition-colors">
-                <span className="material-symbols-outlined">bolt</span>
-              </div>
-              <span className="font-mono text-[11px] font-bold text-[#5b403f] bg-[#edf6ea] px-2.5 py-1 rounded-full uppercase tracking-wider">
-                M3 · Dispatch
-              </span>
-            </div>
-            <h3 className="font-mono text-xs font-bold text-[#5b403f] uppercase tracking-wider">
-              GridOps
-            </h3>
-            <p className="text-sm text-[#161d16] font-medium leading-normal">
-              High-priority responder queue, atomic claim transactions, and live SLA countdown enforcement.
-            </p>
+          <Link href="/login" className="btn btn-primary" style={{ padding: '8px 18px', fontSize: '0.85rem' }}>
+            Sign In
           </Link>
-        </section>
+        </div>
+      </header>
 
-        {/* Live Metrics Row */}
-        {status && (
-          <section className="bg-[#ffffff] p-6 rounded-2xl border border-[#e2ebdf] shadow-xs">
-            <div className="flex items-center justify-between mb-4 border-b border-[#e2ebdf] pb-3">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 bg-[#3FB950] rounded-full pulse-dot"></span>
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#161d16]">
-                  KIIT Campus Telemetry Feed
-                </span>
-              </div>
-              <span className="text-xs font-mono text-[#5b403f]">
-                Updated: {status.lastUpdated}
-              </span>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="bg-[#edf6ea] p-4 rounded-xl text-center">
-                <div className="text-3xl font-black text-[#b7102a]">{status.activeCritical}</div>
-                <div className="text-xs font-semibold text-[#5b403f] mt-1 uppercase">Critical Active</div>
-              </div>
-              <div className="bg-[#edf6ea] p-4 rounded-xl text-center">
-                <div className="text-3xl font-black text-[#F59E0B]">{status.activeHigh}</div>
-                <div className="text-xs font-semibold text-[#5b403f] mt-1 uppercase">High Priority</div>
-              </div>
-              <div className="bg-[#edf6ea] p-4 rounded-xl text-center">
-                <div className="text-3xl font-black text-[#2b6485]">{status.activeMedium + status.activeLow}</div>
-                <div className="text-xs font-semibold text-[#5b403f] mt-1 uppercase">Standard Queue</div>
-              </div>
-              <div className="bg-[#edf6ea] p-4 rounded-xl text-center">
-                <div className="text-3xl font-black text-[#161d16]">{status.totalActive}</div>
-                <div className="text-xs font-semibold text-[#5b403f] mt-1 uppercase">Total Active Cases</div>
-              </div>
-            </div>
-          </section>
-        )}
+      {/* ─── HERO ────────────────────────────────────────────────── */}
+      <section style={{
+        marginTop: '64px',
+        background: 'linear-gradient(145deg, var(--navy) 0%, #162d6e 60%, #1a3a7e 100%)',
+        padding: '80px 32px 96px',
+        textAlign: 'center',
+        position: 'relative',
+        overflow: 'hidden',
+      }}>
+        {/* Decorative glow circles */}
+        <div style={{
+          position: 'absolute', top: '-80px', left: '50%', transform: 'translateX(-50%)',
+          width: '600px', height: '600px', borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(29,110,126,0.2) 0%, transparent 70%)',
+          pointerEvents: 'none',
+        }} />
 
-        {/* Bottom B2B Banner */}
-        <Link
-          href="/marketplace"
-          className="bg-[#e2ebdf] hover:bg-[#dce5d9] p-6 rounded-2xl border border-[#d4ddd1] flex items-center justify-between group transition-all"
-        >
-          <div className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-[#2b6485] text-2xl">storefront</span>
-            <span className="text-sm md:text-base font-semibold text-[#161d16]">
-              Looking to deploy or license individual modules? Explore the SafeGrid B2B Marketplace
+        <div className="page-container fade-in">
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', gap: '8px',
+            background: 'rgba(255,255,255,0.1)', borderRadius: '99px',
+            padding: '6px 16px', marginBottom: '28px',
+            border: '1px solid rgba(255,255,255,0.15)',
+          }}>
+            <span className="status-dot live" />
+            <span style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.8)', fontWeight: 500 }}>
+              KIIT University · Live System
             </span>
           </div>
-          <span className="material-symbols-outlined text-[#2b6485] group-hover:translate-x-1.5 transition-transform">
-            arrow_forward
-          </span>
-        </Link>
-      </main>
 
-      {/* Footer */}
-      <footer className="bg-[#dce5d9] w-full mt-auto border-t border-[#8f6f6e]/20 py-8 px-4 md:px-8">
-        <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#5b403f]">
-          <div className="flex items-center gap-2">
-            <img src="/logo.png" alt="SafeGrid" className="h-5 w-5 object-contain" />
-            <span className="font-bold text-[#161d16]">SafeGrid Emergency Response OS</span>
-            <span>· Team TRUST ME BRO (HACQUIRE 2026)</span>
+          <h1 style={{
+            color: 'white', fontWeight: 900,
+            fontSize: 'clamp(2.2rem, 5vw, 3.5rem)',
+            lineHeight: 1.1, marginBottom: '20px',
+            textShadow: '0 2px 20px rgba(0,0,0,0.3)',
+          }}>
+            Report. Route. Resolve.<br />
+            <span style={{ color: '#5ddde0' }}>In Seconds.</span>
+          </h1>
+
+          <p style={{
+            color: 'rgba(255,255,255,0.75)', fontSize: '1.1rem',
+            maxWidth: '560px', margin: '0 auto 40px',
+            lineHeight: 1.7,
+          }}>
+            The modular campus emergency‑response operating system engineered for high‑stakes environments.
+          </p>
+
+          {/* CTAs */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', maxWidth: '400px', margin: '0 auto' }}>
+            <Link href="/report" className="btn btn-danger" style={{
+              width: '100%', padding: '16px', fontSize: '0.95rem', fontWeight: 700,
+              borderRadius: '8px', letterSpacing: '0.02em',
+              boxShadow: '0 4px 16px rgba(200,16,46,0.5)',
+            }}>
+              📢 Report Incident
+            </Link>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', width: '100%' }}>
+              <Link href="/map" className="btn" style={{
+                background: 'rgba(29,110,126,0.85)', color: 'white',
+                border: '1px solid rgba(29,110,126,0.4)', padding: '13px',
+                borderRadius: '8px',
+              }}>
+                🗺️ Live Map
+              </Link>
+              <Link href="/dashboard" className="btn btn-outline" style={{
+                color: 'white', border: '1.5px solid rgba(255,255,255,0.3)',
+                background: 'rgba(255,255,255,0.07)', padding: '13px',
+                borderRadius: '8px',
+              }}>
+                🎧 Responder Portal
+              </Link>
+            </div>
           </div>
-          <div className="flex gap-4 font-medium">
-            <Link href="/status" className="hover:text-[#b7102a]">Public Status</Link>
-            <Link href="/api/status" className="hover:text-[#b7102a]">Status JSON API</Link>
-            <Link href="/marketplace" className="hover:text-[#b7102a]">B2B Marketplace</Link>
+        </div>
+      </section>
+
+      {/* ─── STATS TICKER ─────────────────────────────────────────── */}
+      <div style={{
+        background: 'var(--navy)', color: 'rgba(255,255,255,0.6)',
+        padding: '14px 32px', display: 'flex', justifyContent: 'center', gap: '48px',
+        fontSize: '0.8rem', fontWeight: 500, letterSpacing: '0.04em',
+        borderTop: '1px solid rgba(255,255,255,0.08)',
+      }}>
+        {[
+          ['12', 'Active Incidents'],
+          ['48s', 'Avg Dispatch Time'],
+          ['96.4%', 'SLA Compliance'],
+          ['3', 'Responders On Duty'],
+        ].map(([val, label]) => (
+          <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <span style={{ color: '#5ddde0', fontWeight: 700, fontSize: '0.9rem' }}>{val}</span>
+            <span>{label}</span>
           </div>
+        ))}
+      </div>
+
+      {/* ─── MODULE CARDS ─────────────────────────────────────────── */}
+      <section className="section-gap" style={{ background: 'var(--bg)' }}>
+        <div className="page-container">
+          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+            <p style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.12em', color: 'var(--teal)', textTransform: 'uppercase', marginBottom: '10px' }}>
+              Modular Architecture
+            </p>
+            <h2 style={{ color: 'var(--navy)' }}>Core Safety Modules</h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+            {modules.map((m, i) => (
+              <Link href={m.href} key={m.id} className="card card-hover fade-in" style={{
+                padding: '28px', display: 'flex', flexDirection: 'column',
+                animationDelay: `${i * 0.1}s`,
+              }}>
+                <div style={{
+                  width: '52px', height: '52px', borderRadius: '12px',
+                  background: m.bg, display: 'flex', alignItems: 'center',
+                  justifyContent: 'center', fontSize: '1.5rem', marginBottom: '18px',
+                }}>
+                  {m.icon}
+                </div>
+                <h3 style={{ fontWeight: 800, color: 'var(--navy)', marginBottom: '4px' }}>{m.name}</h3>
+                <p style={{ fontSize: '0.7rem', fontWeight: 700, color: m.color, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px' }}>
+                  {m.tag}
+                </p>
+                <p style={{ fontSize: '0.875rem', color: 'var(--text-2)', lineHeight: 1.65, flexGrow: 1 }}>{m.desc}</p>
+                <div style={{ marginTop: '18px', fontSize: '0.8rem', color: 'var(--teal)', fontWeight: 600 }}>
+                  Open module →
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── MORE MODULES ─────────────────────────────────────────── */}
+      <section style={{ background: 'var(--surface-2)', padding: '40px 32px' }}>
+        <div className="page-container">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+            {[
+              { icon: '🔒', name: 'GridVault', sub: 'M4: Evidence Vault', href: '/vault' },
+              { icon: '⏱️', name: 'GridEscalate', sub: 'M5: SLA Engine', href: '/escalations' },
+              { icon: '🛡️', name: 'GridTrust', sub: 'M6: Reporter Trust', href: '/trust' },
+              { icon: '🌐', name: 'GridStatus', sub: 'M7: Public Status', href: '/status' },
+              { icon: '📈', name: 'GridForecast', sub: 'M8: Hotspot AI', href: '/analytics' },
+            ].map(m => (
+              <Link href={m.href} key={m.name} className="card" style={{
+                padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '12px',
+                transition: 'all 0.15s',
+              }}>
+                <span style={{ fontSize: '1.3rem' }}>{m.icon}</span>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--navy)' }}>{m.name}</div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{m.sub}</div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── B2B BANNER ───────────────────────────────────────────── */}
+      <section style={{ padding: '40px 32px' }}>
+        <div className="page-container">
+          <Link href="/marketplace" className="card card-hover" style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+            padding: '28px 32px',
+          }}>
+            <div>
+              <h3 style={{ color: 'var(--navy)', marginBottom: '6px' }}>Explore B2B Marketplace</h3>
+              <p style={{ fontSize: '0.875rem', color: 'var(--text-2)' }}>
+                Discover enterprise integrations and specialized hardware solutions.
+              </p>
+            </div>
+            <div style={{
+              width: '44px', height: '44px', borderRadius: '50%',
+              background: 'var(--navy)', display: 'flex', alignItems: 'center',
+              justifyContent: 'center', color: 'white', fontSize: '1.2rem',
+              flexShrink: 0,
+            }}>
+              →
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* ─── FOOTER ───────────────────────────────────────────────── */}
+      <footer style={{
+        marginTop: 'auto', background: 'var(--card)',
+        borderTop: '1px solid var(--border)', padding: '24px 32px',
+      }}>
+        <div className="page-container" style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <span style={{ fontWeight: 800, color: 'var(--navy)' }}>SafeGrid</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>© 2024 SafeGrid. All rights reserved.</span>
+          </div>
+          <nav style={{ display: 'flex', gap: '24px' }}>
+            {['About', 'Privacy Policy', 'Contact', 'B2B Marketplace'].map(l => (
+              <Link key={l} href="#" style={{ fontSize: '0.85rem', color: 'var(--text-2)' }}>{l}</Link>
+            ))}
+          </nav>
         </div>
       </footer>
     </div>

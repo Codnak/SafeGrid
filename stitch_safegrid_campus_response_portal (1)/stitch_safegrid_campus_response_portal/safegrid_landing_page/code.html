@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeGrid - Report. Route. Resolve. In Seconds.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#74777f",
+                        "surface-tint": "#455f88",
+                        "on-surface-variant": "#43474e",
+                        "tertiary-container": "#003b4a",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e5e9eb",
+                        "primary": "#002045",
+                        "tertiary": "#00242e",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "surface-bright": "#f7fafc",
+                        "surface-container-low": "#f1f4f6",
+                        "on-background": "#181c1e",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eef1f3",
+                        "on-error": "#ffffff",
+                        "surface-container": "#ebeef0",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-dim": "#d7dadc",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface": "#f7fafc",
+                        "on-tertiary-fixed": "#001f28",
+                        "primary-container": "#1a365d",
+                        "secondary-fixed": "#e2e2e2",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-primary-container": "#86a0cd",
+                        "outline-variant": "#c4c6cf",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#001b3c",
+                        "secondary": "#5d5f5f",
+                        "primary-fixed-dim": "#adc7f7",
+                        "surface-variant": "#e0e3e5",
+                        "on-tertiary-container": "#3cabcd",
+                        "on-secondary-container": "#616363",
+                        "primary-fixed": "#d6e3ff",
+                        "on-tertiary-fixed-variant": "#004e61",
+                        "tertiary-fixed": "#b7eaff",
+                        "secondary-container": "#dfe0e0",
+                        "error": "#ba1a1a",
+                        "on-surface": "#181c1e",
+                        "tertiary-fixed-dim": "#6cd3f7",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#adc7f7",
+                        "background": "#f7fafc",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "48px",
+                        "xl": "40px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .card-hover:hover { transform: translateY(-4px); border-color: #3cabcd; }
+        .ambient-shadow { box-shadow: 0 4px 12px rgba(0, 32, 69, 0.05); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased pt-16">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full z-50 border-b border-outline-variant bg-surface">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop w-full h-16">
+<div class="flex items-center gap-2 cursor-pointer active:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-primary font-bold text-headline-md font-headline-md" data-icon="shield" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">SafeGrid</span>
+</div>
+<div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Campus is Safe</span>
+</div>
+<button class="font-label-md text-label-md font-bold text-primary hover:text-primary-container transition-colors cursor-pointer active:opacity-80">
+                Sign In
+            </button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative w-full overflow-hidden bg-primary-container fade-in">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-primary-container opacity-90"></div>
+<div class="relative max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-24 md:py-32 flex flex-col items-center text-center">
+<h1 class="font-display text-display text-on-primary mb-lg max-w-4xl tracking-tight">
+                Report. Route. Resolve. In Seconds.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-xl max-w-2xl">
+                The modular campus emergency-response operating system engineered for high-stakes environments.
+            </p>
+<!-- Primary CTA Section -->
+<div class="w-full max-w-md flex flex-col gap-md">
+<button class="w-full bg-error text-on-error font-label-md text-label-md py-4 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all border border-error border-b-[3px] border-b-[#93000a]">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+                    Report Incident
+                </button>
+<div class="grid grid-cols-2 gap-md">
+<button class="w-full bg-tertiary-container text-on-tertiary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-tertiary transition-colors border border-outline/20">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+                        Live Map
+                    </button>
+<button class="w-full bg-transparent border border-on-primary-container text-on-primary-container font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-on-primary-container/10 transition-colors">
+<span class="material-symbols-outlined" data-icon="headset_mic">headset_mic</span>
+                        Responder Portal
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Modules Grid -->
+<section class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-24 fade-in">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- M1: GRIDREPORT -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl card-hover transition-all ambient-shadow flex flex-col cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-error-container text-error flex items-center justify-center mb-md">
+<span class="material-symbols-outlined" data-icon="assignment_late">assignment_late</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">GRIDREPORT</h3>
+<p class="font-label-md text-label-md text-primary mb-md tracking-wider opacity-70">M1: INCIDENT INTAKE &amp; TRIAGE</p>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Streamlined intake forms designed for panic situations. Instantly categorizes and prioritizes alerts based on severity and location.</p>
+</div>
+<!-- M2: GRIDPULSE -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl card-hover transition-all ambient-shadow flex flex-col cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined" data-icon="radar">radar</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">GRIDPULSE</h3>
+<p class="font-label-md text-label-md text-primary mb-md tracking-wider opacity-70">M2: LIVE MAP &amp; ALERTS</p>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Real-time geospatial visualization of campus activity, active incidents, and responder locations. Push mass notifications instantly.</p>
+</div>
+<!-- M3: GRIDOPS -->
+<div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl card-hover transition-all ambient-shadow flex flex-col cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-primary-fixed text-on-primary-container flex items-center justify-center mb-md">
+<span class="material-symbols-outlined" data-icon="alt_route">alt_route</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">GRIDOPS</h3>
+<p class="font-label-md text-label-md text-primary mb-md tracking-wider opacity-70">M3: DISPATCH &amp; SLA</p>
+<p class="font-body-md text-body-md text-on-surface-variant flex-grow">Automated responder routing and task management. Track resolution times to ensure strict adherence to safety SLAs.</p>
+</div>
+</div>
+</section>
+<!-- B2B Banner -->
+<section class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pb-24 fade-in">
+<a class="block w-full bg-surface-container border border-outline-variant p-lg rounded-xl hover:border-tertiary-container transition-colors group cursor-pointer" href="#">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Explore B2B Marketplace</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Discover enterprise integrations and specialized hardware solutions.</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</a>
+</section>
+<!-- Footer from JSON -->
+<footer class="w-full mt-auto border-t border-outline-variant bg-surface">
+<div class="max-w-7xl mx-auto py-lg px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold text-primary">SafeGrid</span>
+<span class="font-body-sm text-body-sm text-secondary ml-sm">© 2024 SafeGrid. All rights reserved.</span>
+</div>
+<nav class="flex flex-wrap gap-md font-body-sm text-body-sm text-secondary">
+<a class="hover:text-primary underline transition-all cursor-pointer" href="#">About</a>
+<a class="hover:text-primary underline transition-all cursor-pointer" href="#">Privacy Policy</a>
+<a class="hover:text-primary underline transition-all cursor-pointer" href="#">Contact</a>
+<a class="hover:text-primary underline transition-all cursor-pointer" href="#">B2B Marketplace</a>
+</nav>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        });
+    </script>
+</body></html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeGrid - Campus Status Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1a365d',
+                        'dark-slate': '#2d3748',
+                        'accent-red': '#ef4444',
+                        'teal': '#0891b2',
+                        'main-white': '#ffffff',
+                        'light-gray': '#f7fafc',
+                        'dark-gray': '#4a5568',
+                        'status-green': '#10b981',
+                    },
+                    fontFamily: {
+                        'display': ['Poppins', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-main-white text-dark-gray font-body antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-main-white border-b border-gray-200">
+<div class="flex items-center gap-4">
+<img alt="SafeGrid Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLt2Egyv-edSEIHxX4CFf2t2H63-niRo2dlym-h_7KAsZJI2cGWb8Ril8WNbljVM-U413gDM0zJFW-O4RaRSuH9BHs0KyG_XwgXunJ-h9PQ04D74zXZJnH9_Nf1ALWeGz1B2cfKGNRk5Ws1BYWcrrhU-c_-fw7vc9bpNmaejDg6Y-4x-oM5RgoBfPGEnH1ZTQ43gkucuoKpJm_0IgH9uoKY1Ejh3NLBINeiDHs2s8vnElTR86u-a3fmE6sI"/>
+</div>
+<div class="hidden md:flex items-center gap-8 flex-1 justify-center">
+<!-- Active: Status -->
+<a class="text-primary-blue border-b-2 border-primary-blue pb-1 font-display font-semibold text-base" href="#">Status</a>
+<a class="text-dark-gray hover:text-primary-blue transition-colors font-display font-semibold text-base active:opacity-80" href="#">Resources</a>
+<a class="text-dark-gray hover:text-primary-blue transition-colors font-display font-semibold text-base active:opacity-80" href="#">API Docs</a>
+<a class="text-dark-gray hover:text-primary-blue transition-colors font-display font-semibold text-base active:opacity-80" href="#">Contact</a>
+</div>
+<button class="bg-accent-red hover:bg-red-600 text-main-white px-4 py-2 rounded-[6px] font-display font-semibold text-sm transition-colors active:opacity-80">
+            Sign In
+        </button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[104px] px-6 pb-16 flex flex-col items-center bg-light-gray">
+<!-- Hero Section -->
+<section class="w-full max-w-5xl bg-gradient-to-b from-primary-blue to-[#112340] rounded-xl p-12 flex flex-col items-center justify-center text-center shadow-soft mb-16 relative overflow-hidden">
+<!-- Background ambient effect -->
+<div class="absolute inset-0 bg-gradient-to-b from-status-green/10 to-transparent pointer-events-none"></div>
+<div class="relative w-32 h-32 mb-6 flex items-center justify-center">
+<div class="absolute inset-0 bg-status-green/20 rounded-full blur-xl animate-pulse"></div>
+<span class="material-symbols-outlined text-[80px] text-status-green pulse-dot relative z-10" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<h1 class="font-display text-4xl md:text-5xl font-bold text-main-white mb-4 tracking-tight">
+                CAMPUS STATUS: CALM
+            </h1>
+<p class="font-body text-lg text-gray-300 max-w-2xl mb-8">
+                All campus zones operating under standard safety protocol. No active critical emergencies.
+            </p>
+<div class="flex items-center gap-3 bg-white/10 px-5 py-2.5 rounded-full border border-white/20 backdrop-blur-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-status-green pulse-dot shadow-[0_0_8px_rgba(16,185,129,0.8)]"></div>
+<span class="font-mono text-sm font-semibold text-gray-200">Last updated: Just now (Live Firestore Connection)</span>
+</div>
+</section>
+<!-- Summary Counters -->
+<section class="w-full max-w-5xl mb-20">
+<h2 class="font-display text-2xl font-bold text-primary-blue mb-8 border-b border-gray-200 pb-3">Active Incidents Summary</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-main-white border border-[#e2e8f0] rounded-[8px] p-6 lg:p-8 flex flex-col shadow-soft transition-transform hover:-translate-y-1">
+<div class="flex justify-between items-start mb-6">
+<div class="bg-light-gray w-12 h-12 rounded-[6px] flex items-center justify-center border border-gray-100">
+<span class="material-symbols-outlined text-primary-blue text-2xl">medical_services</span>
+</div>
+<span class="font-display text-4xl font-bold text-primary-blue">1</span>
+</div>
+<h3 class="font-display text-lg font-semibold text-dark-slate mb-2">Medical Assistance</h3>
+<p class="font-body text-sm text-dark-gray">Non-critical medical requests active.</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-main-white border border-[#e2e8f0] rounded-[8px] p-6 lg:p-8 flex flex-col shadow-soft transition-transform hover:-translate-y-1">
+<div class="flex justify-between items-start mb-6">
+<div class="bg-light-gray w-12 h-12 rounded-[6px] flex items-center justify-center border border-gray-100">
+<span class="material-symbols-outlined text-primary-blue text-2xl">handyman</span>
+</div>
+<span class="font-display text-4xl font-bold text-primary-blue">2</span>
+</div>
+<h3 class="font-display text-lg font-semibold text-dark-slate mb-2">Infrastructure Repairs</h3>
+<p class="font-body text-sm text-dark-gray">Active maintenance tickets reported.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-main-white border border-[#e2e8f0] rounded-[8px] p-6 lg:p-8 flex flex-col shadow-soft transition-transform hover:-translate-y-1">
+<div class="flex justify-between items-start mb-6">
+<div class="bg-light-gray w-12 h-12 rounded-[6px] flex items-center justify-center border border-gray-100">
+<span class="material-symbols-outlined text-primary-blue text-2xl">warning</span>
+</div>
+<span class="font-display text-4xl font-bold text-primary-blue">0</span>
+</div>
+<h3 class="font-display text-lg font-semibold text-dark-slate mb-2">Safety Hazards</h3>
+<p class="font-body text-sm text-dark-gray">No identified environmental hazards.</p>
+</div>
+</div>
+</section>
+<!-- Developer & Embed Section (M7 Integration Hub) -->
+<section class="w-full max-w-5xl bg-main-white rounded-[8px] border border-[#e2e8f0] shadow-soft overflow-hidden">
+<!-- Accordion Header -->
+<button class="w-full flex justify-between items-center p-6 lg:p-8 bg-main-white hover:bg-light-gray transition-colors text-left" onclick="document.getElementById('embed-content').classList.toggle('hidden')">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-blue text-2xl">code</span>
+<h2 class="font-display text-xl font-bold text-primary-blue">Embed Widget on Campus Websites / Apps</h2>
+</div>
+<span class="material-symbols-outlined text-dark-gray">expand_more</span>
+</button>
+<!-- Accordion Content -->
+<div class="hidden border-t border-gray-200 p-6 lg:p-8 bg-light-gray" id="embed-content">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Embed Code -->
+<div class="bg-main-white p-6 rounded-[8px] border border-gray-200 shadow-sm">
+<h3 class="font-display text-lg font-semibold text-dark-slate mb-3">iFrame Embed</h3>
+<p class="font-body text-sm text-dark-gray mb-5">Copy this snippet to display live campus status on external dashboards.</p>
+<div class="relative bg-dark-slate rounded-[6px] p-5 border border-gray-700">
+<button class="absolute top-3 right-3 text-gray-400 hover:text-white transition-colors" title="Copy code">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<code class="font-mono text-sm text-teal block break-all">
+                                &lt;iframe src="https://safegrid.app/status?embed=true" width="300" height="120"&gt;&lt;/iframe&gt;
+                            </code>
+</div>
+</div>
+<!-- API Preview -->
+<div class="bg-main-white p-6 rounded-[8px] border border-gray-200 shadow-sm">
+<h3 class="font-display text-lg font-semibold text-dark-slate mb-3">REST API Preview</h3>
+<p class="font-body text-sm text-dark-gray mb-5">Fetch raw telemetry via <code class="bg-light-gray border border-gray-200 px-1.5 py-0.5 rounded text-teal font-mono text-xs">GET /api/status</code>.</p>
+<div class="bg-dark-slate rounded-[6px] p-5 border border-gray-700 font-mono text-sm text-gray-200 overflow-x-auto">
+<pre><code>{
+  "status": "CALM",
+  "level": 0,
+  "incidents": {
+    "medical": 1,
+    "repair": 2,
+    "hazard": 0
+  },
+  "timestamp": "2024-10-27T14:32:01Z"
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto flex flex-col md:flex-row justify-between items-center px-8 gap-4 bg-primary-blue border-t border-[#112340]">
+<span class="font-body font-semibold text-xs tracking-wider text-gray-300 uppercase">© 2024 SafeGrid Campus Security Infrastructure. All rights reserved.</span>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-gray-300 hover:text-main-white transition-colors font-body text-sm" href="#">Privacy Policy</a>
+<a class="text-gray-300 hover:text-main-white transition-colors font-body text-sm" href="#">Terms of Service</a>
+<a class="text-gray-300 hover:text-main-white transition-colors font-body text-sm" href="#">Security Disclosure</a>
+<a class="text-gray-300 hover:text-main-white transition-colors font-body text-sm" href="#">Support</a>
+</div>
+</footer>
+</body></html>

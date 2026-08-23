@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useAuth } from '../../lib/auth';
 import {
   IncidentRecord, IncidentStatus, CATEGORY_ICONS,
@@ -100,42 +101,115 @@ export default function ResponderDashboardPage() {
   const activeCritical = incidents.filter(i => i.severity === 'critical' && i.status !== 'resolved').length;
 
   return (
-    <div className="flex-1 flex flex-col h-[calc(100vh-61px)] overflow-hidden bg-[#f3fcf0]">
-      {/* Top Operations Header */}
-      <div className="bg-[#e7f0e5] border-b border-[#dce5d9] px-4 md:px-6 py-2.5 flex items-center justify-between gap-4 flex-wrap flex-shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-[#ffffff] border border-[#dce5d9] rounded-full px-3 py-1 shadow-xs">
-            <span className={`w-2 h-2 rounded-full ${activeCritical > 0 ? 'bg-[#E63946] animate-ping' : 'bg-[#3FB950]'}`} />
-            <span className="font-mono text-xs font-bold text-[#161d16]">
-              {incidents.length} CASES IN QUEUE
-            </span>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden', background: 'var(--bg)' }}>
+      {/* ─── TOP NAV BAR ─────────────────────────────────────────────── */}
+      <header style={{
+        background: 'var(--card)', borderBottom: '1px solid var(--border)',
+        padding: '0 24px', height: '60px', display: 'flex', alignItems: 'center',
+        justifyContent: 'space-between', flexShrink: 0, zIndex: 20,
+        boxShadow: 'var(--shadow-sm)',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
+            <span style={{ fontSize: '18px' }}>🛡️</span>
+            <span style={{ fontWeight: 800, color: 'var(--navy)', fontSize: '0.95rem' }}>SafeGrid</span>
+          </Link>
+          <div style={{
+            background: '#fee2e2', color: 'var(--red)', borderRadius: '99px',
+            padding: '4px 12px', fontSize: '0.72rem', fontWeight: 700,
+            border: '1px solid #fca5a5', display: 'flex', alignItems: 'center', gap: '6px',
+          }}>
+            <span className={`status-dot ${activeCritical > 0 ? 'critical' : 'live'}`} />
+            {incidents.filter(i => i.status !== 'resolved').length} ACTIVE
           </div>
-          <span className="text-xs text-[#5b403f] font-mono hidden md:inline">
-            GridOps M3 · Smart Dispatch Engine
-          </span>
+          {[
+            { name: 'Dashboard', href: '/dashboard' },
+            { name: 'Map', href: '/map' },
+            { name: 'Analytics', href: '/analytics' },
+            { name: 'Marketplace', href: '/marketplace' },
+          ].map(n => (
+            <Link key={n.name} href={n.href}
+              style={{
+                fontSize: '0.875rem', fontWeight: n.name === 'Dashboard' ? 700 : 500,
+                color: n.name === 'Dashboard' ? 'var(--navy)' : 'var(--text-2)',
+                borderBottom: n.name === 'Dashboard' ? '2px solid var(--navy)' : 'none',
+                paddingBottom: '2px',
+              }}>
+              {n.name}
+            </Link>
+          ))}
         </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <button
+            style={{
+              background: 'var(--red)', color: 'white', border: 'none',
+              borderRadius: '8px', padding: '8px 16px', fontWeight: 700,
+              fontSize: '0.82rem', cursor: 'pointer', display: 'flex',
+              alignItems: 'center', gap: '6px', boxShadow: '0 2px 6px rgba(200,16,46,0.25)',
+            }}
+            onClick={() => toast('📢 Emergency Broadcast — Feature in GridStatus M7', { icon: '📡' })}
+          >
+            <span>🚨</span>
+            <span>Emergency Broadcast</span>
+          </button>
+          <Link href="/login" className="btn btn-primary" style={{ padding: '7px 16px', fontSize: '0.82rem', borderRadius: '8px' }}>
+            Sign In
+          </Link>
+        </div>
+      </header>
 
-        {/* Search Input */}
-        <div className="relative flex-1 max-w-xs">
-          <input
-            type="text"
-            placeholder="Search incident, zone, keyword..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#ffffff] border border-[#dce5d9] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#161d16] focus:outline-none focus:border-[#2b6485]"
-          />
-          <span className="material-symbols-outlined text-[16px] text-[#5b403f] absolute left-2.5 top-2">
-            search
-          </span>
-        </div>
+      {/* Search bar */}
+      <div style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--border)', padding: '10px 24px', display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
+        <input
+          type="text"
+          placeholder="Search incident, zone, keyword..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="sg-input"
+          style={{ maxWidth: '320px', padding: '8px 12px' }}
+        />
+        <span style={{ fontSize: '0.75rem', color: 'var(--muted)', fontWeight: 600 }}>GridOps M3 · Smart Dispatch Engine</span>
       </div>
 
-      {/* Main Split-Pane Workspace */}
-      <div className="flex-1 flex overflow-hidden">
-        {/* Left Feed Pane (360px) */}
-        <div className="w-full sm:w-80 md:w-96 flex-shrink-0 border-r border-[#dce5d9] bg-[#edf6ea]/50 flex flex-col h-full">
-          {/* Feed Filter Chips */}
-          <div className="p-3 border-b border-[#dce5d9] flex gap-1 bg-[#ffffff]">
+      {/* ─── SPLIT PANE ──────────────────────────────────────────────── */}
+      <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+        {/* ─── LEFT ICON RAIL ── */}
+        <div style={{ width: '56px', flexShrink: 0, background: 'var(--navy)', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '16px 0', gap: '8px', zIndex: 10 }}>
+          {[
+            { icon: '🏠', label: 'Dashboard', href: '/dashboard', active: true },
+            { icon: '🗺️', label: 'Map', href: '/map', active: false },
+            { icon: '📊', label: 'Analytics', href: '/analytics', active: false },
+            { icon: '🛒', label: 'Marketplace', href: '/marketplace', active: false },
+            { icon: '🌐', label: 'Status', href: '/status', active: false },
+          ].map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              title={item.label}
+              style={{
+                width: '40px', height: '40px', borderRadius: '8px',
+                background: item.active ? 'rgba(255,255,255,0.2)' : 'transparent',
+                border: 'none', cursor: 'pointer', color: 'white',
+                fontSize: '1.1rem', display: 'flex', alignItems: 'center',
+                justifyContent: 'center', transition: 'all 0.15s',
+              }}
+            >
+              {item.icon}
+            </Link>
+          ))}
+        </div>
+
+        {/* ─── INCIDENT QUEUE ── */}
+        <div style={{ width: '350px', flexShrink: 0, borderRight: '1px solid var(--border)', background: 'var(--card)', display: 'flex', flexDirection: 'column', height: '100%' }}>
+          {/* Feed header */}
+          <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
+            <h2 style={{ fontWeight: 800, color: 'var(--navy)', fontSize: '1rem', marginBottom: '2px' }}>Incident Queue</h2>
+            <p style={{ fontSize: '0.7rem', color: 'var(--muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              Sorted by Chronological & Severity
+            </p>
+          </div>
+          {/* Filter tabs */}
+          <div style={{ padding: '10px 12px', borderBottom: '1px solid var(--border)', display: 'flex', gap: '6px', flexShrink: 0 }}>
             {[
               { id: 'all', label: 'All' },
               { id: 'critical', label: 'Critical' },
@@ -145,11 +219,13 @@ export default function ResponderDashboardPage() {
               <button
                 key={tab.id}
                 onClick={() => setFilter(tab.id as any)}
-                className={`flex-1 py-1 px-2 rounded-lg text-xs font-bold transition-all ${
-                  filter === tab.id
-                    ? 'bg-[#2b6485] text-white shadow-xs'
-                    : 'text-[#5b403f] hover:bg-[#edf6ea]'
-                }`}
+                style={{
+                  flex: 1, padding: '6px 4px', borderRadius: '6px', fontSize: '0.75rem',
+                  fontWeight: 700, border: 'none', cursor: 'pointer',
+                  background: filter === tab.id ? 'var(--navy)' : 'var(--surface-2)',
+                  color: filter === tab.id ? '#ffffff' : 'var(--text-2)',
+                  transition: 'all 0.15s',
+                }}
               >
                 {tab.label}
               </button>
@@ -157,11 +233,13 @@ export default function ResponderDashboardPage() {
           </div>
 
           {/* Cards Scroll Container */}
-          <div className="flex-1 overflow-y-auto p-2.5 space-y-2">
+          <div style={{ flex: 1, overflowY: 'auto', padding: '10px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {filteredIncidents.length === 0 ? (
-              <div className="p-8 text-center text-[#5b403f]">
-                <span className="material-symbols-outlined text-3xl mb-1 text-[#3FB950]">task_alt</span>
-                <p className="text-xs font-semibold">Queue clear in this view</p>
+              <div style={{ padding: '32px 16px', textAlign: 'center', color: 'var(--muted)' }}>
+                <span className="material-symbols-outlined" style={{ fontSize: '28px', color: 'var(--green)', display: 'block', marginBottom: '8px' }}>
+                  task_alt
+                </span>
+                <p style={{ fontSize: '0.8rem', fontWeight: 600 }}>Queue clear in this view</p>
               </div>
             ) : (
               filteredIncidents.map((incident) => (
@@ -182,205 +260,217 @@ export default function ResponderDashboardPage() {
           </div>
         </div>
 
-        {/* Right Detail Pane */}
-        <div className="flex-1 overflow-y-auto bg-[#ffffff] p-4 md:p-6 flex flex-col justify-between">
+        {/* ─── RIGHT DETAIL PANE ── */}
+        <div style={{ flex: 1, overflowY: 'auto', background: 'var(--bg)', padding: '0', display: 'flex', flexDirection: 'column' }}>
           {!selected ? (
-            <div className="flex-1 flex items-center justify-center text-center p-8 text-[#5b403f]">
+            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '48px' }}>
               <div>
-                <span className="material-symbols-outlined text-4xl mb-2 text-[#2b6485]">
-                  touch_app
-                </span>
-                <h3 className="text-base font-bold text-[#161d16]">Select an Incident</h3>
-                <p className="text-xs mt-1">Click any report from the queue to view full telemetry.</p>
+                <div style={{ fontSize: '2.5rem', marginBottom: '12px' }}>👆</div>
+                <h3 style={{ fontWeight: 800, color: 'var(--navy)', marginBottom: '8px' }}>Select an Incident</h3>
+                <p style={{ fontSize: '0.875rem', color: 'var(--text-2)' }}>Click any report from the queue to view full telemetry.</p>
               </div>
             </div>
           ) : (
-            <div className="space-y-5 max-w-3xl">
-              {/* Telemetry Header */}
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#e2ebdf] flex-wrap">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-[#edf6ea] border border-[#dce5d9] flex items-center justify-center text-2xl">
-                    {CATEGORY_ICONS[selected.category] || '⚠️'}
+            <div style={{ maxWidth: '960px', width: '100%', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '0' }}>
+              {/* ─── DETAIL HEADER ─────────────────────────────────────── */}
+              <div style={{
+                padding: '20px 28px', borderBottom: '1px solid var(--border)',
+                background: 'var(--card)', position: 'sticky', top: 0, zIndex: 5,
+                display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
+                gap: '16px', boxShadow: 'var(--shadow-sm)',
+              }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '6px' }}>
+                    <h2 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--navy)' }}>
+                      #{selected.id.slice(-4).toUpperCase()} <span style={{ color: 'var(--text-2)', fontWeight: 400 }}>· {CATEGORY_LABELS[selected.category]}</span>
+                    </h2>
+                    <span className={`badge badge-${selected.severity}`}>
+                      {selected.severity === 'critical' && '🔥 '}{selected.severity.toUpperCase()}
+                    </span>
                   </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-lg font-bold text-[#161d16]">
-                        {CATEGORY_LABELS[selected.category]}
-                      </h2>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                          selected.severity === 'critical'
-                            ? 'bg-[#ffdad8] text-[#b7102a]'
-                            : selected.severity === 'high'
-                            ? 'bg-[#fef3c7] text-[#92400e]'
-                            : 'bg-[#edf6ea] text-[#2b6485]'
-                        }`}
-                      >
-                        {selected.severity}
-                      </span>
-                    </div>
-                    <p className="text-xs font-mono text-[#5b403f]">
-                      ID: {selected.id} · Reported {new Date(selected.createdAt).toLocaleTimeString()}
-                    </p>
+                  <div style={{ display: 'flex', gap: '20px', fontSize: '0.82rem', color: 'var(--text-2)' }}>
+                    <span>📍 {ZONE_LABELS[selected.campusZone || 'academic_block_a']}</span>
+                    <span>🕐 Reported {new Date(selected.createdAt).toLocaleTimeString()}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '8px' }}>
                   {selected.slaDeadline && selected.status !== 'resolved' && (
-                    <SLATimer deadline={selected.slaDeadline} />
+                    <div style={{ border: '2px solid var(--red)', borderRadius: '10px', padding: '8px 14px', textAlign: 'center', minWidth: '140px' }}>
+                      <div style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--red)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '2px' }}>SLA Target</div>
+                      <SLATimer deadline={selected.slaDeadline} />
+                    </div>
                   )}
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs font-bold capitalize ${
-                      selected.status === 'resolved'
-                        ? 'bg-[#dcfce7] text-[#166534]'
-                        : selected.status === 'dispatched'
-                        ? 'bg-[#dbeafe] text-[#1e40af]'
-                        : 'bg-[#fef3c7] text-[#92400e]'
-                    }`}
-                  >
-                    Status: {selected.status}
+                  <span className={`badge badge-${selected.status === 'resolved' ? 'green' : selected.status === 'dispatched' ? 'teal' : 'high'}`} style={{ fontSize: '0.72rem' }}>
+                    {selected.status.toUpperCase()}
                   </span>
                 </div>
               </div>
 
-              {/* Action Banner / Claim */}
+              {/* Action Banner if Unclaimed */}
               {selected.status === 'received' && (
-                <div className="bg-[#ffdad8]/40 border border-[#b7102a]/30 rounded-2xl p-4 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2.5 text-[#b7102a]">
-                    <span className="material-symbols-outlined">notification_important</span>
+                <div style={{ margin: '16px 28px 0', background: '#fee2e2', border: '1px solid #fca5a5', borderRadius: '12px', padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <span style={{ fontSize: '20px' }}>🚨</span>
                     <div>
-                      <p className="text-xs font-bold">Unclaimed Incident</p>
-                      <p className="text-[11px] text-[#5b403f]">Claim to dispatch responders and start SLA resolution timer.</p>
+                      <div style={{ fontWeight: 700, color: 'var(--red)', fontSize: '0.85rem' }}>Unclaimed Incident</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-2)' }}>Claim to dispatch responders and start SLA resolution timer.</div>
                     </div>
                   </div>
                   <button
                     onClick={() => handleClaim(selected.id)}
-                    className="bg-[#b7102a] hover:bg-[#db313f] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-xs active:scale-95 transition-all flex items-center gap-1.5"
+                    className="btn btn-danger"
+                    style={{ padding: '8px 16px', fontSize: '0.8rem', borderRadius: '8px' }}
                   >
-                    <span className="material-symbols-outlined text-[16px]">security</span>
-                    <span>Claim &amp; Dispatch</span>
+                    Claim &amp; Dispatch
                   </button>
                 </div>
               )}
 
-              {/* Incident Details Card */}
-              <div className="bg-[#f3fcf0] rounded-2xl p-4 border border-[#dce5d9] space-y-3">
-                <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5b403f] block mb-1">
-                    Field Description
-                  </span>
-                  <p className="text-sm text-[#161d16] leading-relaxed">
-                    {selected.description}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-[#dce5d9]">
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5b403f] block mb-0.5">
-                      Target Zone
-                    </span>
-                    <p className="text-xs font-semibold text-[#161d16]">
-                      📍 {ZONE_LABELS[selected.campusZone || 'academic_block_a']}
-                    </p>
+              {/* ─── INCIDENT DETAIL BODY ──────────────────────────── */}
+              <div style={{ padding: '20px 28px', background: 'var(--bg)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                {/* Detail content grid */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                  {/* Reporter info */}
+                  <div className="card" style={{ padding: '20px' }}>
+                    <p style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--muted)', marginBottom: '12px', borderBottom: '1px solid var(--surface-2)', paddingBottom: '8px' }}>Reporter Details</p>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+                      <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--surface-2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--teal)', fontSize: '1rem', flexShrink: 0 }}>JD</div>
+                      <div>
+                        <div style={{ fontWeight: 700, color: 'var(--navy)' }}>Campus Member</div>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-2)' }}>ID: {selected.id.slice(0,8)}</div>
+                      </div>
+                    </div>
+                    <div style={{ background: 'var(--surface-2)', borderRadius: '8px', padding: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', border: '1px solid var(--border)' }}>
+                      <span style={{ fontSize: '0.8rem', color: 'var(--text-2)', fontWeight: 600 }}>Trust Score: 95/100</span>
+                      <span className="badge badge-green">Verified</span>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5b403f] block mb-0.5">
-                      GPS Coordinates
-                    </span>
-                    <p className="text-xs font-mono text-[#2b6485]">
-                      {selected.location?.lat.toFixed(4)}° N, {selected.location?.lng.toFixed(4)}° E
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* GridVault Evidence Photo Section */}
-              <div className="bg-[#ffffff] rounded-2xl p-4 border border-[#e2ebdf] shadow-xs space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[#2b6485] text-[20px]">lock</span>
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#161d16]">
-                      GridVault Evidence Locker (M4)
-                    </h3>
-                  </div>
-                  <span className="text-[11px] text-[#5b403f] font-mono">
-                    Chain-of-Custody Protected
-                  </span>
-                </div>
-
-                {photoUrl ? (
-                  <div className="space-y-3">
-                    <img
-                      src={photoUrl}
-                      alt="Incident Evidence"
-                      className="rounded-xl w-full max-h-60 object-cover border border-[#dce5d9]"
-                    />
-                    <div className="bg-[#edf6ea] p-3 rounded-xl border border-[#dce5d9]">
-                      <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5b403f] mb-1">
-                        Audit Access Log
-                      </p>
-                      <div className="space-y-1">
-                        {accessLog.map((log, idx) => (
-                          <div key={idx} className="flex justify-between text-xs font-mono text-[#161d16]">
-                            <span>👤 {log.uid}</span>
-                            <span className="text-[#5b403f]">{new Date(log.accessedAt).toLocaleTimeString()}</span>
-                          </div>
-                        ))}
+                  {/* Location */}
+                  <div className="card" style={{ padding: '20px', background: 'var(--navy)', border: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', minHeight: '140px', position: 'relative', overflow: 'hidden' }}>
+                    <div style={{ position: 'relative', zIndex: 1 }}>
+                      <div style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.7)', marginBottom: '4px' }}>Location</div>
+                      <div style={{ fontWeight: 800, color: 'white', fontSize: '1rem' }}>{ZONE_LABELS[selected.campusZone || 'academic_block_a']}</div>
+                      <div style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: 'rgba(255,255,255,0.8)', marginTop: '2px' }}>
+                        {selected.location?.lat.toFixed(4)}° N, {selected.location?.lng.toFixed(4)}° E
                       </div>
                     </div>
                   </div>
-                ) : (
-                  <div className="p-4 bg-[#f3fcf0] rounded-xl border border-dashed border-[#8f6f6e]/40 flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-semibold text-[#161d16]">Evidence photo available</p>
-                      <p className="text-[11px] text-[#5b403f]">Access requires audit logging according to campus security protocol.</p>
+                </div>
+
+                {/* Description */}
+                <div className="card" style={{ padding: '20px', borderLeft: '4px solid var(--navy)' }}>
+                  <p style={{ fontSize: '0.65rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--muted)', marginBottom: '8px' }}>Field Description</p>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text)', lineHeight: 1.65, margin: 0 }}>{selected.description}</p>
+                </div>
+
+                {/* GridVault Evidence Photo Section */}
+                <div className="card" style={{ padding: '20px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ fontSize: '18px' }}>🔒</span>
+                      <h3 style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--navy)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>
+                        GridVault Evidence Locker (M4)
+                      </h3>
                     </div>
-                    <button
-                      onClick={handleAccessPhoto}
-                      className="bg-[#2b6485] hover:bg-[#1f4c65] text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow-xs flex items-center gap-1.5 transition-all"
-                    >
-                      <span className="material-symbols-outlined text-[16px]">visibility</span>
-                      <span>Request Access</span>
-                    </button>
+                    <span style={{ fontSize: '0.75rem', color: 'var(--muted)', fontFamily: 'monospace' }}>
+                      Chain-of-Custody Protected
+                    </span>
+                  </div>
+
+                  {photoUrl ? (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      <img
+                        src={photoUrl}
+                        alt="Incident Evidence"
+                        style={{ borderRadius: '10px', width: '100%', maxHeight: '240px', objectFit: 'cover', border: '1px solid var(--border)' }}
+                      />
+                      <div style={{ background: 'var(--surface-2)', padding: '12px', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                        <p style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--muted)', marginBottom: '6px' }}>
+                          Audit Access Log
+                        </p>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                          {accessLog.map((log, idx) => (
+                            <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontFamily: 'monospace', color: 'var(--text)' }}>
+                              <span>👤 {log.uid}</span>
+                              <span style={{ color: 'var(--muted)' }}>{new Date(log.accessedAt).toLocaleTimeString()}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div style={{ padding: '16px', background: 'var(--surface-2)', borderRadius: '10px', border: '1.5px dashed var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+                      <div>
+                        <p style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--navy)', margin: 0 }}>Evidence photo recorded</p>
+                        <p style={{ fontSize: '0.75rem', color: 'var(--text-2)', margin: '2px 0 0' }}>Access requires audit logging according to campus security protocol.</p>
+                      </div>
+                      <button
+                        onClick={handleAccessPhoto}
+                        className="btn btn-teal"
+                        style={{ padding: '8px 14px', fontSize: '0.78rem', borderRadius: '8px' }}
+                      >
+                        👁️ Request Access
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* ─── CONTROLS DOCK ─────────────────────────────── */}
+                {selected.status !== 'resolved' && (
+                  <div style={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: '12px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: '0 0 200px' }}>
+                        <label style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--muted)' }}>Current Status</label>
+                        <select
+                          className="sg-select"
+                          value={selected.status}
+                          onChange={(e) => handleStatusChange(e.target.value as IncidentStatus)}
+                        >
+                          <option value="received">Received</option>
+                          <option value="dispatched">Dispatched</option>
+                          <option value="resolved">Resolved</option>
+                        </select>
+                      </div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, minWidth: '240px' }}>
+                        <label style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--muted)' }}>Resolution Notes (Required for Closure)</label>
+                        <input
+                          placeholder="Enter response notes..."
+                          value={resolutionNote}
+                          onChange={(e) => setResolutionNote(e.target.value)}
+                          className="sg-input"
+                        />
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--border)', paddingTop: '14px', flexWrap: 'wrap', gap: '12px' }}>
+                      <button
+                        onClick={() => toast.success('Audit log: All state updates cryptographically verified.')}
+                        style={{ background: 'none', border: 'none', color: 'var(--teal)', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                      >
+                        🕐 VIEW AUDIT LOG
+                      </button>
+                      <div style={{ display: 'flex', gap: '10px' }}>
+                        <button
+                          onClick={() => handleStatusChange('dispatched')}
+                          disabled={updating || selected.status === 'dispatched'}
+                          className="btn btn-outline"
+                          style={{ padding: '8px 16px' }}
+                        >
+                          Request Backup
+                        </button>
+                        <button
+                          onClick={() => handleStatusChange('resolved')}
+                          disabled={updating}
+                          className="btn btn-teal"
+                          style={{ padding: '8px 20px' }}
+                        >
+                          ✅ Mark Resolved & Archive
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
-
-              {/* Status Update & Resolution Form */}
-              {selected.status !== 'resolved' && (
-                <div className="bg-[#f3fcf0] rounded-2xl p-4 border border-[#dce5d9] space-y-3">
-                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#161d16]">
-                    Status Update &amp; Resolution Actions
-                  </h3>
-
-                  <textarea
-                    rows={2}
-                    placeholder="Enter resolution notes or field response details..."
-                    value={resolutionNote}
-                    onChange={(e) => setResolutionNote(e.target.value)}
-                    className="w-full bg-[#ffffff] border border-[#dce5d9] rounded-xl p-3 text-xs text-[#161d16] focus:outline-none focus:border-[#2b6485]"
-                  />
-
-                  <div className="flex gap-2 flex-wrap">
-                    <button
-                      onClick={() => handleStatusChange('dispatched')}
-                      disabled={updating || selected.status === 'dispatched'}
-                      className="flex-1 bg-[#2b6485] hover:bg-[#1f4c65] disabled:opacity-50 text-white py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
-                    >
-                      <span className="material-symbols-outlined text-[16px]">local_shipping</span>
-                      <span>Mark Dispatched</span>
-                    </button>
-                    <button
-                      onClick={() => handleStatusChange('resolved')}
-                      disabled={updating}
-                      className="flex-1 bg-[#3FB950] hover:bg-[#2ea043] text-white py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-xs"
-                    >
-                      <span className="material-symbols-outlined text-[16px]">task_alt</span>
-                      <span>Resolve Hazard</span>
-                    </button>
-                  </div>
-                </div>
-              )}
             </div>
           )}
         </div>

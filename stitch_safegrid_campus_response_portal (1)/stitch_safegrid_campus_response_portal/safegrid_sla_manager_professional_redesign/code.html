@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SLA Breach Monitor &amp; Escalation Rules | SafeGrid</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                primary: "#1a365d",
+                slate: "#2d3748",
+                accent: "#ef4444",
+                teal: "#0891b2",
+                light: "#f7fafc",
+                white: "#ffffff",
+              },
+              fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+                heading: ['Poppins', 'sans-serif'],
+              },
+              boxShadow: {
+                'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                'card-hover': '0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04)',
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7fafc; color: #2d3748; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+        .filled-icon { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen antialiased">
+<!-- Header -->
+<header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+<div class="flex-shrink-0 flex items-center gap-3">
+<img alt="SafeGrid Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLt2Egyv-edSEIHxX4CFf2t2H63-niRo2dlym-h_7KAsZJI2cGWb8Ril8WNbljVM-U413gDM0zJFW-O4RaRSuH9BHs0KyG_XwgXunJ-h9PQ04D74zXZJnH9_Nf1ALWeGz1B2cfKGNRk5Ws1BYWcrrhU-c_-fw7vc9bpNmaejDg6Y-4x-oM5RgoBfPGEnH1ZTQ43gkucuoKpJm_0IgH9uoKY1Ejh3NLBINeiDHs2s8vnElTR86u-a3fmE6sI"/>
+</div>
+<nav class="hidden md:flex space-x-8">
+<a class="text-slate hover:text-primary font-medium text-sm transition-colors" href="#">Dashboard</a>
+<a class="text-slate hover:text-primary font-medium text-sm transition-colors" href="#">Incidents</a>
+<a class="text-slate hover:text-primary font-medium text-sm transition-colors" href="#">Evidence</a>
+<a class="text-primary border-b-2 border-primary font-semibold text-sm py-1" href="#">Escalations</a>
+<a class="text-slate hover:text-primary font-medium text-sm transition-colors" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden lg:flex items-center gap-2 text-slate hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">search</span>
+</button>
+<a class="bg-primary hover:bg-opacity-90 text-white font-medium py-2 px-6 rounded-[6px] transition-colors" href="#">Sign In</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+<div>
+<h1 class="text-3xl lg:text-4xl font-bold text-primary tracking-tight">SLA Breach Monitor &amp; Escalation Rules</h1>
+<p class="text-slate opacity-80 mt-2 text-lg">GridEscalate M5</p>
+</div>
+<div class="inline-flex items-center gap-2 bg-red-50 text-accent px-5 py-3 rounded-lg border border-red-100 shadow-sm">
+<span class="material-symbols-outlined text-accent filled-icon">warning</span>
+<span class="font-semibold text-sm tracking-wide uppercase">1 Unresolved Incident Escalated</span>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Section 1: Active Breaches Table -->
+<section class="lg:col-span-2 bg-white rounded-lg border border-gray-200 shadow-card hover:shadow-card-hover transition-shadow duration-300 overflow-hidden flex flex-col">
+<div class="px-6 py-5 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+<h2 class="text-xl font-semibold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">timer_off</span> Active SLA Breaches
+                        </h2>
+<button class="text-teal font-medium text-sm hover:underline">View All Logs</button>
+</div>
+<div class="overflow-x-auto p-6">
+<table class="w-full text-left border-collapse min-w-[700px]">
+<thead class="text-sm font-semibold text-slate uppercase tracking-wider border-b-2 border-gray-100">
+<tr>
+<th class="pb-4 pr-4">Incident ID</th>
+<th class="pb-4 px-4">Category</th>
+<th class="pb-4 px-4">Zone</th>
+<th class="pb-4 px-4 text-right">Elapsed Time</th>
+<th class="pb-4 px-4">Current Level</th>
+<th class="pb-4 pl-4 text-center">Action</th>
+</tr>
+</thead>
+<tbody class="text-sm divide-y divide-gray-100">
+<!-- Row 1 (Breached) -->
+<tr class="hover:bg-gray-50 transition-colors group">
+<td class="py-4 pr-4 font-medium text-slate">#INC-8921</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 bg-red-50 text-accent px-2.5 py-1 rounded-md text-xs font-semibold">
+<span class="material-symbols-outlined text-[16px] filled-icon">local_fire_department</span> Fire Hazard
+                                        </span>
+</td>
+<td class="py-4 px-4 text-slate">Hostel Block B</td>
+<td class="py-4 px-4 text-right font-medium text-accent">18m 42s</td>
+<td class="py-4 px-4 text-slate">Level 1: Auto-escalated to Chief Safety Officer</td>
+<td class="py-4 pl-4 text-center">
+<button class="bg-teal hover:bg-opacity-90 text-white px-4 py-2 rounded-[6px] text-xs font-medium transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">Reassign</button>
+</td>
+</tr>
+<!-- Row 2 (Warning) -->
+<tr class="hover:bg-gray-50 transition-colors group">
+<td class="py-4 pr-4 font-medium text-slate">#INC-8924</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 bg-orange-50 text-orange-600 px-2.5 py-1 rounded-md text-xs font-semibold">
+<span class="material-symbols-outlined text-[16px] filled-icon">water_drop</span> Plumbing Leak
+                                        </span>
+</td>
+<td class="py-4 px-4 text-slate">Admin Sector 4</td>
+<td class="py-4 px-4 text-right font-medium text-orange-600">28m 10s</td>
+<td class="py-4 px-4 text-slate">Pending (T-2m to Level 1)</td>
+<td class="py-4 pl-4 text-center">
+<button class="bg-teal hover:bg-opacity-90 text-white px-4 py-2 rounded-[6px] text-xs font-medium transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">Reassign</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Section 2: Escalation Protocol Rules -->
+<section class="lg:col-span-1 bg-white rounded-lg border border-gray-200 shadow-card hover:shadow-card-hover transition-shadow duration-300 flex flex-col">
+<div class="px-6 py-5 border-b border-gray-100 bg-gray-50/50">
+<h2 class="text-xl font-semibold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">rule</span> Escalation Protocol Rules
+                        </h2>
+</div>
+<div class="p-6 flex-1 flex flex-col gap-5">
+<!-- Critical -->
+<div class="border border-gray-200 rounded-lg p-5 relative overflow-hidden bg-white">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-accent"></div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-semibold text-xs uppercase tracking-wider bg-accent text-white px-2.5 py-1 rounded">Critical Severity</span>
+<span class="text-sm font-medium text-slate opacity-70">15 min window</span>
+</div>
+<div class="flex items-start gap-3 text-sm text-slate">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">arrow_forward</span>
+<span>Escalation: <strong class="text-primary font-semibold">Alert Chief Admin</strong></span>
+</div>
+</div>
+<!-- High -->
+<div class="border border-gray-200 rounded-lg p-5 relative overflow-hidden bg-white">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-orange-500"></div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-semibold text-xs uppercase tracking-wider bg-orange-500 text-white px-2.5 py-1 rounded">High Severity</span>
+<span class="text-sm font-medium text-slate opacity-70">30 min window</span>
+</div>
+<div class="flex items-start gap-3 text-sm text-slate">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">arrow_forward</span>
+<span>Escalation: <strong class="text-primary font-semibold">Alert Supervisor</strong></span>
+</div>
+</div>
+<!-- Medium/Low -->
+<div class="border border-gray-200 rounded-lg p-5 relative overflow-hidden bg-white">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-teal"></div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-semibold text-xs uppercase tracking-wider bg-teal text-white px-2.5 py-1 rounded">Medium/Low</span>
+<span class="text-sm font-medium text-slate opacity-70">60–240 min window</span>
+</div>
+<div class="flex items-start gap-3 text-sm text-slate">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">arrow_forward</span>
+<span>Escalation: <strong class="text-primary font-semibold">Log to analytics</strong></span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-gray-50 border-t border-gray-100 rounded-b-lg">
+<p class="text-xs text-slate opacity-70 flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                            Rules are currently locked for editing. Contact System Admin to propose changes to the M5 GridEscalate protocol.
+                        </p>
+</div>
+</section>
+</div>
+</main>
+</body></html>

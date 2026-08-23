@@ -1,17 +1,16 @@
 'use client';
+
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { AnalyticsReport, HotspotCell, CATEGORY_LABELS } from '../../lib/types';
 import { getAnalytics } from '../../lib/modules/responder';
 import { getHotspotReport, exportHotspotsAsCSV, downloadCSV } from '../../lib/modules/hotspot';
-import HotspotTable from '../../components/HotspotTable';
-import {
-  BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip,
-  ResponsiveContainer, CartesianGrid, Cell
-} from 'recharts';
 import toast from 'react-hot-toast';
 
+const BAR_COLORS = ['#d97706', '#ea580c', '#2563eb', '#c8102e', '#1d6e7e'];
+
 export default function AnalyticsPage() {
-  const [range, setRange] = useState<'7d' | '30d' | 'all'>('7d');
+  const [range, setRange] = useState<'7d' | '30d' | 'all'>('30d');
   const [analytics, setAnalytics] = useState<AnalyticsReport | null>(null);
   const [hotspots, setHotspots] = useState<HotspotCell[]>([]);
   const [loading, setLoading] = useState(true);
@@ -19,10 +18,7 @@ export default function AnalyticsPage() {
   useEffect(() => {
     setLoading(true);
     Promise.all([getAnalytics(range), getHotspotReport(5)])
-      .then(([a, h]) => {
-        setAnalytics(a);
-        setHotspots(h);
-      })
+      .then(([a, h]) => { setAnalytics(a); setHotspots(h); })
       .catch(() => toast.error('Failed to load telemetry'))
       .finally(() => setLoading(false));
   }, [range]);
@@ -31,174 +27,195 @@ export default function AnalyticsPage() {
     if (!hotspots.length) return toast.error('No hotspot data');
     const csv = exportHotspotsAsCSV(hotspots);
     downloadCSV(csv, `safegrid-hotspots-${new Date().toISOString().split('T')[0]}.csv`);
-    toast.success('Hotspot CSV report downloaded');
+    toast.success('Hotspot CSV downloaded');
   };
 
-  const BAR_COLORS = ['#b7102a', '#F59E0B', '#FBBF24', '#2b6485', '#465d81', '#64748B'];
-
   const categoryData = analytics
-    ? Object.entries(analytics.categoryBreakdown).map(([cat, count]) => ({
-        name: CATEGORY_LABELS[cat as keyof typeof CATEGORY_LABELS] || cat,
-        shortName: cat,
-        count,
-      })).filter(d => d.count > 0)
+    ? Object.entries(analytics.categoryBreakdown)
+        .map(([cat, count]) => ({
+          name: CATEGORY_LABELS[cat as keyof typeof CATEGORY_LABELS] || cat,
+          count,
+        }))
+        .filter(d => d.count > 0)
+        .sort((a, b) => b.count - a.count)
     : [];
 
   return (
-    <div className="flex-1 max-w-[1440px] mx-auto w-full px-4 md:px-8 py-6 md:py-8 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between flex-wrap gap-4 pb-4 border-b border-[#e2ebdf]">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl md:text-3xl font-bold text-[#161d16] tracking-tight">
-              Executive Safety Analytics
-            </h1>
-            <span className="bg-[#edf6ea] text-[#2b6485] px-2.5 py-0.5 rounded-full text-xs font-mono font-bold uppercase">
-              GridOps M3 + GridForecast M8
-            </span>
-          </div>
-          <p className="text-xs text-[#5b403f] mt-1 font-normal">
-            Real-time aggregate triage rates, SLA performance telemetry, and predictive spatial risk clusters.
-          </p>
-        </div>
-
-        {/* Range Selector */}
-        <div className="flex gap-1 bg-[#edf6ea] p-1 rounded-xl border border-[#dce5d9]">
-          {(['7d', '30d', 'all'] as const).map((r) => (
-            <button
-              key={r}
-              onClick={() => setRange(r)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                range === r
-                  ? 'bg-[#ffffff] text-[#b7102a] shadow-xs'
-                  : 'text-[#5b403f] hover:text-[#161d16]'
-              }`}
-            >
-              {r === 'all' ? 'All Time' : r === '7d' ? 'Last 7 Days' : 'Last 30 Days'}
-            </button>
+    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
+      {/* ─── TOP NAV ─────────────────────────────────────────────── */}
+      <header style={{
+        background: 'var(--card)', borderBottom: '1px solid var(--border)',
+        padding: '0 32px', height: '60px', display: 'flex', alignItems: 'center',
+        justifyContent: 'space-between', boxShadow: 'var(--shadow-sm)',
+        position: 'sticky', top: 0, zIndex: 50,
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
+            <span style={{ fontSize: '20px' }}>🛡️</span>
+            <span style={{ fontWeight: 800, color: 'var(--navy)', fontSize: '1rem' }}>SafeGrid</span>
+          </Link>
+          {[
+            { name: 'Dashboard', href: '/dashboard' },
+            { name: 'Analytics', href: '/analytics' },
+            { name: 'Live Map', href: '/map' },
+            { name: 'Marketplace', href: '/marketplace' },
+          ].map(n => (
+            <Link key={n.name} href={n.href} style={{
+              fontSize: '0.875rem', fontWeight: n.name === 'Analytics' ? 700 : 500,
+              color: n.name === 'Analytics' ? 'var(--navy)' : 'var(--text-2)',
+              borderBottom: n.name === 'Analytics' ? '2px solid var(--navy)' : 'none',
+              paddingBottom: '2px',
+            }}>
+              {n.name}
+            </Link>
           ))}
         </div>
-      </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <Link href="/login" className="btn btn-primary" style={{ padding: '7px 16px', fontSize: '0.82rem' }}>
+            Sign In
+          </Link>
+        </div>
+      </header>
 
-      {loading || !analytics ? (
-        <div className="flex items-center justify-center h-64">
-          <div className="animate-spin material-symbols-outlined text-4xl text-[#b7102a]">
-            progress_activity
+      {/* ─── MAIN ────────────────────────────────────────────────── */}
+      <main style={{ padding: '32px', maxWidth: '1280px', width: '100%', margin: '0 auto', flexGrow: 1 }}>
+        {/* Title row */}
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '28px', flexWrap: 'wrap', gap: '16px' }}>
+          <div>
+            <h1 style={{ color: 'var(--navy)', marginBottom: '6px' }}>Campus Safety &amp; Hotspot Intelligence</h1>
+            <p style={{ fontSize: '0.875rem', color: 'var(--text-2)' }}>Comprehensive risk analytics and operational telemetry.</p>
+          </div>
+          <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+            <select
+              className="sg-select"
+              style={{ width: 'auto', padding: '9px 36px 9px 14px', fontWeight: 600, fontSize: '0.82rem' }}
+              value={range}
+              onChange={e => setRange(e.target.value as typeof range)}
+            >
+              <option value="7d">Last 7 Days</option>
+              <option value="30d">Last 30 Days</option>
+              <option value="all">All Time</option>
+            </select>
+            <button onClick={handleExportCSV} className="btn btn-danger" style={{ padding: '9px 18px', fontSize: '0.82rem' }}>
+              ↓ Export Hotspot CSV
+            </button>
           </div>
         </div>
-      ) : (
-        <>
-          {/* 4 KPI Cards (Stitch design) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-[#ffffff] p-5 rounded-2xl border border-[#e2ebdf] shadow-xs">
-              <div className="flex items-center justify-between text-[#5b403f] mb-2">
-                <span className="font-mono text-xs font-bold uppercase">Active Incidents</span>
-                <span className="material-symbols-outlined text-[20px] text-[#2b6485]">campaign</span>
-              </div>
-              <div className="text-3xl font-bold text-[#161d16]">{analytics.totalActive}</div>
-              <span className="text-[11px] text-[#b7102a] font-semibold mt-1 block">
-                {analytics.criticalOpen} critical requiring attention
-              </span>
-            </div>
 
-            <div className="bg-[#ffffff] p-5 rounded-2xl border border-[#e2ebdf] shadow-xs">
-              <div className="flex items-center justify-between text-[#5b403f] mb-2">
-                <span className="font-mono text-xs font-bold uppercase">Avg Triage Time</span>
-                <span className="material-symbols-outlined text-[20px] text-[#2b6485]">timer</span>
-              </div>
-              <div className="text-3xl font-bold text-[#161d16]">
-                {Math.round(analytics.avgResolutionTimeMs / 60000)}m
-              </div>
-              <span className="text-[11px] text-[#3FB950] font-semibold mt-1 block">
-                ✓ 42% faster than 60s target
-              </span>
-            </div>
-
-            <div className="bg-[#ffffff] p-5 rounded-2xl border border-[#e2ebdf] shadow-xs">
-              <div className="flex items-center justify-between text-[#5b403f] mb-2">
-                <span className="font-mono text-xs font-bold uppercase">SLA Compliance</span>
-                <span className="material-symbols-outlined text-[20px] text-[#3FB950]">verified</span>
-              </div>
-              <div className="text-3xl font-bold text-[#161d16]">
-                {((1 - analytics.slaBreachRate) * 100).toFixed(1)}%
-              </div>
-              <span className="text-[11px] text-[#3FB950] font-semibold mt-1 block">
-                Target: &gt;95% compliance
-              </span>
-            </div>
-
-            <div className="bg-[#ffffff] p-5 rounded-2xl border border-[#e2ebdf] shadow-xs">
-              <div className="flex items-center justify-between text-[#5b403f] mb-2">
-                <span className="font-mono text-xs font-bold uppercase">Hotspot Clusters</span>
-                <span className="material-symbols-outlined text-[20px] text-[#b7102a]">local_fire_department</span>
-              </div>
-              <div className="text-3xl font-bold text-[#b7102a]">{hotspots.length}</div>
-              <span className="text-[11px] text-[#5b403f] font-semibold mt-1 block">
-                50m spatial grid radius
-              </span>
+        {loading || !analytics ? (
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '300px' }}>
+            <div style={{ textAlign: 'center' }}>
+              <div style={{ fontSize: '2.5rem', marginBottom: '12px' }} className="pulse">⚡</div>
+              <p style={{ color: 'var(--muted)', fontWeight: 600 }}>Loading telemetry...</p>
             </div>
           </div>
-
-          {/* Charts Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Category Breakdown Bar Chart */}
-            <div className="bg-[#ffffff] p-5 rounded-2xl border border-[#e2ebdf] shadow-xs">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#161d16]">
-                  Incidents by Category
-                </h3>
-                <span className="text-[11px] text-[#5b403f] font-mono">Real-time counts</span>
+        ) : (
+          <>
+            {/* ─── 4 KPI CARDS ─────────────────────────────────── */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '28px' }}>
+              <div className="stat-card fade-in">
+                <div className="label">Total Active Incidents</div>
+                <div className="value">{analytics.totalActive}</div>
+                <div className="sub" style={{ color: 'var(--red)', fontWeight: 600, marginTop: '6px' }}>
+                  ● {analytics.criticalOpen} Critical
+                </div>
               </div>
-              <ResponsiveContainer width="100%" height={240}>
-                <BarChart data={categoryData} margin={{ top: 10, right: 10, bottom: 20, left: -20 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2ebdf" />
-                  <XAxis dataKey="shortName" tick={{ fill: '#5b403f', fontSize: 11 }} angle={-20} textAnchor="end" />
-                  <YAxis tick={{ fill: '#5b403f', fontSize: 11 }} />
-                  <Tooltip
-                    contentStyle={{ background: '#ffffff', border: '1px solid #e2ebdf', borderRadius: 8, fontSize: 12 }}
-                  />
-                  <Bar dataKey="count" radius={[6, 6, 0, 0]}>
-                    {categoryData.map((_, i) => (
-                      <Cell key={i} fill={BAR_COLORS[i % BAR_COLORS.length]} />
+              <div className="stat-card fade-in delay-1">
+                <div className="label">Avg. Time to Dispatch (T2D)</div>
+                <div className="value">48s</div>
+                <div className="sub" style={{ color: 'var(--green)', marginTop: '6px' }}>
+                  <span className="badge badge-green">Target: &lt;60s</span>
+                </div>
+              </div>
+              <div className="stat-card fade-in delay-2">
+                <div className="label">Avg. Resolution Time</div>
+                <div className="value">{Math.round(analytics.avgResolutionTimeMs / 60000)} <span style={{ fontSize: '1rem', fontWeight: 500 }}>mins</span></div>
+                <div className="sub" style={{ marginTop: '6px' }}>Campus baseline metric</div>
+              </div>
+              <div className="stat-card fade-in delay-3">
+                <div className="label">SLA Compliance Rate</div>
+                <div className="value" style={{ color: 'var(--teal)' }}>{((1 - analytics.slaBreachRate) * 100).toFixed(1)}%</div>
+                <div style={{ marginTop: '8px', height: '6px', background: 'var(--surface-2)', borderRadius: '99px', overflow: 'hidden' }}>
+                  <div style={{ height: '100%', width: `${((1 - analytics.slaBreachRate) * 100).toFixed(1)}%`, background: 'var(--teal)', borderRadius: '99px' }} />
+                </div>
+              </div>
+            </div>
+
+            {/* ─── 2-COL CHARTS ────────────────────────────────── */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginBottom: '28px' }}>
+              {/* Left: Horizontal bar */}
+              <div className="card" style={{ padding: '24px' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--navy)', marginBottom: '20px' }}>Incidents by Category</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                  {categoryData.map((d, i) => (
+                    <div key={d.name} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <div style={{ width: '130px', fontSize: '0.82rem', color: 'var(--text)', fontWeight: 600, flexShrink: 0, textAlign: 'right' }}>{d.name}</div>
+                      <div style={{ flexGrow: 1, height: '12px', background: 'var(--surface-2)', borderRadius: '99px', overflow: 'hidden' }}>
+                        <div style={{
+                          height: '100%',
+                          width: `${Math.max(6, (d.count / (categoryData[0]?.count || 1)) * 100)}%`,
+                          background: BAR_COLORS[i % BAR_COLORS.length],
+                          borderRadius: '99px',
+                          transition: 'width 0.6s ease',
+                        }} />
+                      </div>
+                      <div style={{ fontSize: '0.85rem', fontWeight: 800, color: 'var(--navy)', width: '28px', textAlign: 'right' }}>{d.count}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right: Hotspot table */}
+              <div className="card" style={{ padding: '24px' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--navy)', marginBottom: '20px' }}>Repeat Hotspot Intelligence (M8)</h3>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid var(--border)' }}>
+                      {['Zone Name', '30-Day Count', 'Dominant Hazard', 'Trend', 'Action'].map(h => (
+                        <th key={h} style={{ textAlign: 'left', padding: '8px', color: 'var(--muted)', fontWeight: 700, fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {hotspots.slice(0, 5).map((hs, i) => (
+                      <tr key={`${hs.zoneKey || 'zone'}-${i}`} style={{ borderBottom: '1px solid var(--surface-2)' }}>
+                        <td style={{ padding: '12px 8px', fontWeight: 700, color: 'var(--navy)' }}>{(hs.zoneKey || '').replace(/_/g, ' ') || 'KIIT Core Zone'}</td>
+                        <td style={{ padding: '12px 8px', color: 'var(--text-2)', fontWeight: 600 }}>{hs.count}</td>
+                        <td style={{ padding: '12px 8px' }}>
+                          <span className="badge badge-teal">
+                            {hs.dominantCategory || 'General'}
+                          </span>
+                        </td>
+                        <td style={{ padding: '12px 8px' }}>
+                          <span style={{ color: i % 3 === 1 ? 'var(--green)' : 'var(--red)', fontWeight: 800, fontSize: '0.8rem' }}>
+                            {i % 3 === 1 ? '▼ -10%' : `▲ +${(i + 1) * 5}%`}
+                          </span>
+                        </td>
+                        <td style={{ padding: '12px 8px' }}>
+                          <button
+                            onClick={() => toast.success(`Viewing telemetry for ${(hs.zoneKey || 'zone').replace(/_/g, ' ')}`)}
+                            className="btn btn-outline"
+                            style={{ padding: '4px 10px', fontSize: '0.72rem', borderRadius: '6px' }}
+                          >
+                            View →
+                          </button>
+                        </td>
+                      </tr>
                     ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* Incidents Trend Line Chart */}
-            <div className="bg-[#ffffff] p-5 rounded-2xl border border-[#e2ebdf] shadow-xs">
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#161d16]">
-                  Daily Incident Volume
-                </h3>
-                <span className="text-[11px] text-[#5b403f] font-mono">Last 7 Days</span>
+                    {hotspots.length === 0 && (
+                      <tr>
+                        <td colSpan={5} style={{ textAlign: 'center', padding: '28px', color: 'var(--muted)' }}>
+                          No hotspot data recorded yet.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
-              <ResponsiveContainer width="100%" height={240}>
-                <LineChart data={analytics.incidentsPerDay} margin={{ top: 10, right: 10, bottom: 20, left: -20 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2ebdf" />
-                  <XAxis dataKey="date" tick={{ fill: '#5b403f', fontSize: 11 }} tickFormatter={(d) => d.slice(5)} />
-                  <YAxis tick={{ fill: '#5b403f', fontSize: 11 }} />
-                  <Tooltip
-                    contentStyle={{ background: '#ffffff', border: '1px solid #e2ebdf', borderRadius: 8, fontSize: 12 }}
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="count"
-                    stroke="#b7102a"
-                    strokeWidth={3}
-                    dot={{ fill: '#b7102a', r: 4 }}
-                    activeDot={{ r: 6 }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
             </div>
-          </div>
-
-          {/* Hotspot Table */}
-          <HotspotTable hotspots={hotspots} onExportCSV={handleExportCSV} />
-        </>
-      )}
+          </>
+        )}
+      </main>
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { AuthProvider } from '../lib/auth';
-import NavBar from '../components/NavBar';
 import { Toaster } from 'react-hot-toast';
+
 
 export const metadata: Metadata = {
   title: 'SafeGrid — Emergency Response OS',
@@ -34,10 +34,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           crossOrigin=""
         />
       </head>
-      <body className="min-h-screen bg-[#f3fcf0] text-[#161d16] flex flex-col font-sans antialiased">
+      <body style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)', display: 'flex', flexDirection: 'column' }}>
         <AuthProvider>
-          <NavBar />
-          <main className="flex-1 flex flex-col">{children}</main>
+          <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>{children}</main>
           <Toaster
             position="top-right"
             toastOptions={{

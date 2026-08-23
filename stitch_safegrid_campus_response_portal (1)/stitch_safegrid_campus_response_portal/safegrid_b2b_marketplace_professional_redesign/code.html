@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeGrid Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "sg-primary": "#1a365d",
+                        "sg-slate": "#2d3748",
+                        "sg-accent": "#ef4444",
+                        "sg-teal": "#0891b2",
+                        "sg-white": "#ffffff",
+                        "sg-light-gray": "#f7fafc",
+                        "sg-dark-gray": "#4a5568",
+                        "sg-green": "#10b981",
+                        "surface-container-low": "#EDF6EA",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#92001c",
+                        "on-tertiary-fixed": "#001c3b",
+                        "background": "#ffffff",
+                        "on-secondary-fixed": "#001e2e",
+                        "surface-container": "#E7F0E5",
+                        "surface-container-high": "#e2ebdf",
+                        "tertiary-container": "#5e759b",
+                        "on-secondary-fixed-variant": "#054c6c",
+                        "outline": "#e2e8f0",
+                        "on-tertiary-container": "#fefcff",
+                        "secondary-container": "#a3d8fe",
+                        "severity-medium": "#FBBF24",
+                        "inverse-primary": "#ffb3b1",
+                        "severity-low": "#64748B",
+                        "surface-dim": "#D4DDD1",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#255f80",
+                        "outline-variant": "#e4bebc",
+                        "on-primary-fixed": "#410007",
+                        "primary-container": "#db313f",
+                        "inverse-on-surface": "#eaf3e7",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#161d16",
+                        "secondary-fixed-dim": "#98cdf2",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f3fcf0",
+                        "primary-fixed-dim": "#ffb3b1",
+                        "tertiary-fixed-dim": "#b0c8f1",
+                        "on-surface-variant": "#5b403f",
+                        "severity-high": "#F59E0B",
+                        "primary": "#1a365d",
+                        "tertiary": "#465d81",
+                        "surface-variant": "#dce5d9",
+                        "on-background": "#161d16",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "surface": "#ffffff",
+                        "on-tertiary-fixed-variant": "#30476a",
+                        "surface-container-highest": "#dce5d9",
+                        "primary-fixed": "#ffdad8",
+                        "severity-critical": "#E63946",
+                        "secondary": "#2b6485",
+                        "secondary-fixed": "#c7e7ff",
+                        "inverse-surface": "#2a322b",
+                        "tertiary-fixed": "#d5e3ff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#bb152c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gap-compact": "8px",
+                        "pane-utility": "64px",
+                        "gap-dense": "4px",
+                        "pane-sidebar": "320px",
+                        "gutter-md": "16px",
+                        "margin-desktop": "24px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Poppins"],
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Poppins"],
+                        "display-lg": ["Poppins"],
+                        "headline-md": ["Poppins"],
+                        "title-lg": ["Poppins"],
+                        "label-data": ["JetBrains Mono"],
+                        "body-lg": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-sg-white text-sg-dark-gray font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky z-50 border-b border-outline bg-sg-white shadow-sm">
+<div class="flex justify-between items-center h-20 px-margin-desktop w-full max-w-7xl mx-auto">
+<div class="flex items-center">
+<img alt="SafeGrid Logo" class="h-10 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLt2Egyv-edSEIHxX4CFf2t2H63-niRo2dlym-h_7KAsZJI2cGWb8Ril8WNbljVM-U413gDM0zJFW-O4RaRSuH9BHs0KyG_XwgXunJ-h9PQ04D74zXZJnH9_Nf1ALWeGz1B2cfKGNRk5Ws1BYWcrrhU-c_-fw7vc9bpNmaejDg6Y-4x-oM5RgoBfPGEnH1ZTQ43gkucuoKpJm_0IgH9uoKY1Ejh3NLBINeiDHs2s8vnElTR86u-a3fmE6sI"/>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-sg-dark-gray hover:text-sg-primary font-semibold transition-colors" href="#">Ecosystem</a>
+<a class="text-sg-dark-gray hover:text-sg-primary font-semibold transition-colors" href="#">Safety Modules</a>
+<a class="text-sg-dark-gray hover:text-sg-primary font-semibold transition-colors" href="#">Fleet Data</a>
+<a class="text-sg-dark-gray hover:text-sg-primary font-semibold transition-colors" href="#">Logs</a>
+<a class="text-sg-dark-gray hover:text-sg-primary font-semibold transition-colors" href="#">Support</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 border-2 border-sg-primary text-sg-primary rounded-md font-semibold hover:bg-sg-light-gray transition-colors">Sign In</button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex w-pane-sidebar h-screen sticky left-0 bg-sg-primary flex-col p-6 shadow-md z-40">
+<div class="mb-8">
+<h2 class="font-headline-md text-2xl font-bold text-sg-white">SafeGrid OS</h2>
+<p class="text-gray-300 text-sm mt-1">Enterprise Catalog</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 bg-white/10 text-sg-white rounded-lg font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined icon-filled text-sg-white">shopping_cart</span>
+                    Marketplace
+                </a>
+<a class="flex items-center gap-3 p-3 text-gray-300 hover:bg-white/5 hover:text-sg-white rounded-lg transition-all duration-200 cursor-pointer font-semibold" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+                    Active Orders
+                </a>
+<a class="flex items-center gap-3 p-3 text-gray-300 hover:bg-white/5 hover:text-sg-white rounded-lg transition-all duration-200 cursor-pointer font-semibold" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                    Inventory
+                </a>
+<a class="flex items-center gap-3 p-3 text-gray-300 hover:bg-white/5 hover:text-sg-white rounded-lg transition-all duration-200 cursor-pointer font-semibold" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+                    Compliance
+                </a>
+<a class="flex items-center gap-3 p-3 text-gray-300 hover:bg-white/5 hover:text-sg-white rounded-lg transition-all duration-200 cursor-pointer font-semibold" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</nav>
+<button class="mt-auto w-full py-3 bg-sg-accent text-white rounded-md font-semibold hover:bg-red-600 transition-colors">New Order</button>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-sg-light-gray p-8 lg:p-12">
+<div class="max-w-7xl mx-auto">
+<section class="mb-12 max-w-4xl">
+<h1 class="font-headline-lg text-[36px] md:text-[48px] font-bold text-sg-primary leading-tight mb-4">SafeGrid Modular Safety OS <span class="text-sg-accent">— Marketplace</span></h1>
+<p class="text-[16px] text-sg-dark-gray max-w-2xl">Procure only the modules your campus, hospital, or enterprise requires. Genuinely decoupled APIs.</p>
+</section>
+<!-- 8-Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="bg-white border border-outline rounded-lg p-6 flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-sg-light-gray flex items-center justify-center rounded-lg text-sg-primary">
+<span class="material-symbols-outlined text-2xl">description</span>
+</div>
+<h3 class="font-title-md text-[20px] font-semibold text-sg-slate">GridReport (M1)</h3>
+</div>
+<p class="text-sg-dark-gray mb-6 flex-1 text-sm">Incident Intake &amp; Keyword Triage Engine.</p>
+<div class="bg-sg-light-gray p-4 rounded-md mb-6">
+<p class="text-xs font-semibold uppercase tracking-wider text-sg-primary mb-2">Standalone Use</p>
+<p class="text-sm text-sg-dark-gray">Corporate HR / Whistleblower.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline">
+<span class="font-label-data text-sg-primary font-bold">From $299/mo</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-sg-teal text-white rounded-md text-sm font-semibold hover:bg-cyan-700 transition-colors">View API Spec</button>
+<button class="px-4 py-2 bg-sg-accent text-white rounded-md text-sm font-semibold hover:bg-red-600 transition-colors">Deploy Sandbox</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white border border-outline rounded-lg p-6 flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-sg-light-gray flex items-center justify-center rounded-lg text-sg-primary">
+<span class="material-symbols-outlined text-2xl">map</span>
+</div>
+<h3 class="font-title-md text-[20px] font-semibold text-sg-slate">GridPulse (M2)</h3>
+</div>
+<p class="text-sg-dark-gray mb-6 flex-1 text-sm">Live Geofenced Map &amp; Proximity Broadcast.</p>
+<div class="bg-sg-light-gray p-4 rounded-md mb-6">
+<p class="text-xs font-semibold uppercase tracking-wider text-sg-primary mb-2">Standalone Use</p>
+<p class="text-sm text-sg-dark-gray">Event &amp; stadium safety.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline">
+<span class="font-label-data text-sg-primary font-bold">From $499/mo</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-sg-teal text-white rounded-md text-sm font-semibold hover:bg-cyan-700 transition-colors">View API Spec</button>
+<button class="px-4 py-2 bg-sg-accent text-white rounded-md text-sm font-semibold hover:bg-red-600 transition-colors">Deploy Sandbox</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border border-outline rounded-lg p-6 flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-sg-light-gray flex items-center justify-center rounded-lg text-sg-primary">
+<span class="material-symbols-outlined text-2xl">bolt</span>
+</div>
+<h3 class="font-title-md text-[20px] font-semibold text-sg-slate">GridOps (M3)</h3>
+</div>
+<p class="text-sg-dark-gray mb-6 flex-1 text-sm">Responder Dispatch &amp; SLA State Machine.</p>
+<div class="bg-sg-light-gray p-4 rounded-md mb-6">
+<p class="text-xs font-semibold uppercase tracking-wider text-sg-primary mb-2">Standalone Use</p>
+<p class="text-sm text-sg-dark-gray">Facilities ticketing CAD.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline">
+<span class="font-label-data text-sg-primary font-bold">From $899/mo</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-sg-teal text-white rounded-md text-sm font-semibold hover:bg-cyan-700 transition-colors">View API Spec</button>
+<button class="px-4 py-2 bg-sg-accent text-white rounded-md text-sm font-semibold hover:bg-red-600 transition-colors">Deploy Sandbox</button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white border border-outline rounded-lg p-6 flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-sg-light-gray flex items-center justify-center rounded-lg text-sg-primary">
+<span class="material-symbols-outlined text-2xl">lock</span>
+</div>
+<h3 class="font-title-md text-[20px] font-semibold text-sg-slate">GridVault (M4)</h3>
+</div>
+<p class="text-sg-dark-gray mb-6 flex-1 text-sm">Evidence Vault &amp; Chain-of-Custody Logging.</p>
+<div class="bg-sg-light-gray p-4 rounded-md mb-6">
+<p class="text-xs font-semibold uppercase tracking-wider text-sg-primary mb-2">Standalone Use</p>
+<p class="text-sm text-sg-dark-gray">Title IX compliance.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline">
+<span class="font-label-data text-sg-primary font-bold">From $599/mo</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-sg-teal text-white rounded-md text-sm font-semibold hover:bg-cyan-700 transition-colors">View API Spec</button>
+<button class="px-4 py-2 bg-sg-accent text-white rounded-md text-sm font-semibold hover:bg-red-600 transition-colors">Deploy Sandbox</button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-white border border-outline rounded-lg p-6 flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-sg-light-gray flex items-center justify-center rounded-lg text-sg-primary">
+<span class="material-symbols-outlined text-2xl">timer</span>
+</div>
+<h3 class="font-title-md text-[20px] font-semibold text-sg-slate">GridEscalate (M5)</h3>
+</div>
+<p class="text-sg-dark-gray mb-6 flex-1 text-sm">Dynamic SLA Breach &amp; Escalation Engine.</p>
+<div class="bg-sg-light-gray p-4 rounded-md mb-6">
+<p class="text-xs font-semibold uppercase tracking-wider text-sg-primary mb-2">Standalone Use</p>
+<p class="text-sm text-sg-dark-gray">Helpdesk escalation plugin.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline">
+<span class="font-label-data text-sg-primary font-bold">From $349/mo</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-sg-teal text-white rounded-md text-sm font-semibold hover:bg-cyan-700 transition-colors">View API Spec</button>
+<button class="px-4 py-2 bg-sg-accent text-white rounded-md text-sm font-semibold hover:bg-red-600 transition-colors">Deploy Sandbox</button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-white border border-outline rounded-lg p-6 flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-sg-light-gray flex items-center justify-center rounded-lg text-sg-primary">
+<span class="material-symbols-outlined text-2xl">military_tech</span>
+</div>
+<h3 class="font-title-md text-[20px] font-semibold text-sg-slate">GridTrust (M6)</h3>
+</div>
+<p class="text-sg-dark-gray mb-6 flex-1 text-sm">Reporter Reputation &amp; Anti-Spam Scoring.</p>
+<div class="bg-sg-light-gray p-4 rounded-md mb-6">
+<p class="text-xs font-semibold uppercase tracking-wider text-sg-primary mb-2">Standalone Use</p>
+<p class="text-sm text-sg-dark-gray">Civic crowd-reporting.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline">
+<span class="font-label-data text-sg-primary font-bold">From $199/mo</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-sg-teal text-white rounded-md text-sm font-semibold hover:bg-cyan-700 transition-colors">View API Spec</button>
+<button class="px-4 py-2 bg-sg-accent text-white rounded-md text-sm font-semibold hover:bg-red-600 transition-colors">Deploy Sandbox</button>
+</div>
+</div>
+</div>
+<!-- Card 7 -->
+<div class="bg-white border border-outline rounded-lg p-6 flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-sg-light-gray flex items-center justify-center rounded-lg text-sg-primary">
+<span class="material-symbols-outlined text-2xl">language</span>
+</div>
+<h3 class="font-title-md text-[20px] font-semibold text-sg-slate">GridStatus (M7)</h3>
+</div>
+<p class="text-sg-dark-gray mb-6 flex-1 text-sm">Public Transparency Shield &amp; REST API.</p>
+<div class="bg-sg-light-gray p-4 rounded-md mb-6">
+<p class="text-xs font-semibold uppercase tracking-wider text-sg-primary mb-2">Standalone Use</p>
+<p class="text-sm text-sg-dark-gray">Municipal status boards.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline">
+<span class="font-label-data text-sg-primary font-bold">From $449/mo</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-sg-teal text-white rounded-md text-sm font-semibold hover:bg-cyan-700 transition-colors">View API Spec</button>
+<button class="px-4 py-2 bg-sg-accent text-white rounded-md text-sm font-semibold hover:bg-red-600 transition-colors">Deploy Sandbox</button>
+</div>
+</div>
+</div>
+<!-- Card 8 -->
+<div class="bg-white border border-outline rounded-lg p-6 flex flex-col hover:-translate-y-1 hover:shadow-lg transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-sg-light-gray flex items-center justify-center rounded-lg text-sg-primary">
+<span class="material-symbols-outlined text-2xl">trending_up</span>
+</div>
+<h3 class="font-title-md text-[20px] font-semibold text-sg-slate">GridForecast (M8)</h3>
+</div>
+<p class="text-sg-dark-gray mb-6 flex-1 text-sm">Hotspot Intelligence &amp; Risk Export.</p>
+<div class="bg-sg-light-gray p-4 rounded-md mb-6">
+<p class="text-xs font-semibold uppercase tracking-wider text-sg-primary mb-2">Standalone Use</p>
+<p class="text-sm text-sg-dark-gray">Campus insurance underwriting.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-outline">
+<span class="font-label-data text-sg-primary font-bold">From $1299/mo</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-sg-teal text-white rounded-md text-sm font-semibold hover:bg-cyan-700 transition-colors">View API Spec</button>
+<button class="px-4 py-2 bg-sg-accent text-white rounded-md text-sm font-semibold hover:bg-red-600 transition-colors">Deploy Sandbox</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full bg-sg-primary flex flex-col md:flex-row justify-between items-center py-10 px-margin-desktop gap-8 z-50 text-white">
+<div class="font-headline-md text-2xl font-bold">
+            SafeGrid Ops
+        </div>
+<div class="flex gap-8 flex-wrap justify-center">
+<a class="text-gray-300 hover:text-white transition-colors text-sm font-semibold cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-gray-300 hover:text-white transition-colors text-sm font-semibold cursor-pointer" href="#">Terms of Service</a>
+<a class="text-gray-300 hover:text-white transition-colors text-sm font-semibold cursor-pointer" href="#">API Documentation</a>
+<a class="text-gray-300 hover:text-white transition-colors text-sm font-semibold cursor-pointer" href="#">Trust Center</a>
+<a class="text-gray-300 hover:text-white transition-colors text-sm font-semibold cursor-pointer" href="#">Support</a>
+</div>
+<div class="text-sm text-gray-400">
+            © 2024 SafeGrid Ops. All rights reserved.
+        </div>
+</footer>
+</body></html>

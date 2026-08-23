@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Evidence Vault - SafeGrid Operations</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "safegrid-primary": "#1a365d",
+                "safegrid-secondary": "#2d3748",
+                "safegrid-accent": "#ef4444",
+                "safegrid-teal": "#0891b2",
+                "safegrid-success": "#10b981",
+                "safegrid-bg-light": "#f7fafc",
+                "safegrid-text": "#4a5568",
+              },
+              "fontFamily": {
+                "poppins": ["Poppins", "sans-serif"],
+                "inter": ["Inter", "sans-serif"],
+                "mono": ["JetBrains Mono", "monospace"]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-safegrid-bg-light text-safegrid-text font-inter flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-white border-b border-gray-200 flex justify-between items-center px-6 h-16 z-30 shadow-sm">
+<div class="flex items-center gap-4">
+<img alt="SafeGrid Logo" class="h-8 w-auto" src="https://lh3.googleusercontent.com/aida/AP1WRLt2Egyv-edSEIHxX4CFf2t2H63-niRo2dlym-h_7KAsZJI2cGWb8Ril8WNbljVM-U413gDM0zJFW-O4RaRSuH9BHs0KyG_XwgXunJ-h9PQ04D74zXZJnH9_Nf1ALWeGz1B2cfKGNRk5Ws1BYWcrrhU-c_-fw7vc9bpNmaejDg6Y-4x-oM5RgoBfPGEnH1ZTQ43gkucuoKpJm_0IgH9uoKY1Ejh3NLBINeiDHs2s8vnElTR86u-a3fmE6sI"/>
+<span class="font-poppins font-bold text-safegrid-primary text-xl">SafeGrid Operations</span>
+</div>
+<nav class="hidden md:flex items-center space-x-6 font-inter font-medium text-safegrid-secondary">
+<a class="hover:text-safegrid-primary transition-colors" href="#">Dashboard</a>
+<a class="hover:text-safegrid-primary transition-colors" href="#">Incidents</a>
+<a class="text-safegrid-primary font-semibold border-b-2 border-safegrid-primary pb-1" href="#">Evidence Vault</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-safegrid-primary text-white px-4 py-2 rounded-[6px] font-inter font-medium hover:bg-safegrid-primary/90 transition-colors">Sign In</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col w-full max-w-7xl mx-auto overflow-hidden bg-safegrid-bg-light">
+<!-- Content Canvas -->
+<div class="flex-1 overflow-y-auto p-6 md:p-8">
+<!-- Breadcrumb -->
+<nav class="font-inter text-safegrid-text flex items-center space-x-2 mb-6">
+<a class="hover:text-safegrid-primary transition-colors" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-safegrid-primary transition-colors" href="#">Incidents</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-safegrid-primary transition-colors" href="#">#INC-8921</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-poppins font-semibold text-safegrid-primary">Evidence Vault</span>
+</nav>
+<!-- Notice Banner -->
+<div class="mb-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-[6px] flex items-start shadow-sm">
+<span class="material-symbols-outlined text-safegrid-primary mr-3">lock</span>
+<div>
+<h3 class="font-poppins font-semibold text-safegrid-primary">GATED EVIDENCE FILE</h3>
+<p class="font-inter text-sm text-safegrid-text mt-1">Protected under Campus Privacy Protocol M4.</p>
+</div>
+</div>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column (Evidence Asset) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Image Preview Container -->
+<div class="bg-white rounded-[8px] overflow-hidden border border-gray-200 shadow-sm flex flex-col transition-transform hover:-translate-y-1 duration-200">
+<div class="p-4 border-b border-gray-100 flex justify-between items-center bg-white">
+<span class="font-poppins font-semibold text-safegrid-secondary">Decrypted Upload</span>
+<div class="flex gap-2">
+<button class="p-2 rounded-[6px] hover:bg-gray-100 text-safegrid-primary transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-sm">zoom_in</span> <span class="text-sm font-medium">Expand</span></button>
+<button class="p-2 rounded-[6px] hover:bg-gray-100 text-safegrid-primary transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-sm">download</span> <span class="text-sm font-medium">Download</span></button>
+</div>
+</div>
+<div class="flex-1 bg-gray-50 p-6 flex items-center justify-center relative min-h-[400px]">
+<img alt="Evidence Image" class="max-w-full max-h-[600px] object-contain drop-shadow-md rounded" src="https://lh3.googleusercontent.com/aida/AEtjO1VxqZw5k4OPUGEz-Mdo-DJLyd_8NMFzU4BJX2KUA52ZFq3CnHMwpiVWkJchL5nGH4RBUyj_lGwoO9l9jzE_1RdUonTG0QEtgR0FvqIhyIZJmsu4r2BQe8Ccp6bM5aWBlLzyvAtj_1GBNb2g-heS0ITYRuRh8XCGYKYjSIrjHmfR0xdSG2JgrAkmWzfNjimgoAhRoRB_4iZ9KN8FKY3fJVDboXaINjw3Z2Eiu2J18wDhA_TilXZF3eSihP4"/>
+</div>
+</div>
+<!-- Metadata Box -->
+<div class="bg-white rounded-[8px] p-6 md:p-8 border border-gray-200 shadow-sm transition-transform hover:-translate-y-1 duration-200">
+<h4 class="font-poppins font-semibold text-safegrid-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-safegrid-teal text-lg">info</span>
+                            File Metadata
+                        </h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<div class="font-inter font-semibold text-xs text-safegrid-secondary uppercase tracking-wider">SHA-256 Checksum</div>
+<div class="font-mono text-safegrid-primary break-all text-xs bg-gray-50 p-3 rounded-[6px] border border-gray-200">
+                                    e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+                                </div>
+</div>
+<div class="space-y-2">
+<div class="font-inter font-semibold text-xs text-safegrid-secondary uppercase tracking-wider">File Size</div>
+<div class="font-inter text-safegrid-text">2.4 MB</div>
+</div>
+<div class="space-y-2">
+<div class="font-inter font-semibold text-xs text-safegrid-secondary uppercase tracking-wider">Upload Timestamp</div>
+<div class="font-inter text-safegrid-text">Oct 24, 2024 - 10:10:50 PM</div>
+</div>
+<div class="space-y-2">
+<div class="font-inter font-semibold text-xs text-safegrid-secondary uppercase tracking-wider">Reporter</div>
+<div class="font-inter text-safegrid-text flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-gray-400">shield_person</span>
+                                    Anonymous (ID Shielded)
+                                </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Chain of Custody Audit Trail) -->
+<div class="lg:col-span-1 bg-white rounded-[8px] border border-gray-200 shadow-sm flex flex-col h-fit transition-transform hover:-translate-y-1 duration-200">
+<div class="p-6 border-b border-gray-100 bg-white rounded-t-[8px]">
+<h3 class="font-poppins font-bold text-safegrid-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-safegrid-teal">history</span>
+                            Chain of Custody
+                        </h3>
+</div>
+<div class="p-6 overflow-y-auto flex-1 relative">
+<!-- Timeline Line -->
+<div class="absolute left-[39px] top-8 bottom-8 w-px bg-gray-200 z-0"></div>
+<div class="space-y-8 relative z-10">
+<!-- Log Entry 1 -->
+<div class="flex gap-4 items-start group">
+<div class="w-10 h-10 rounded-full bg-blue-50 border-2 border-white flex items-center justify-center z-10 shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-safegrid-teal" style="font-variation-settings: 'FILL' 1;">visibility</span>
+</div>
+<div class="flex-1 pt-1">
+<div class="font-poppins font-semibold text-safegrid-secondary text-sm mb-1">10:14:02 PM</div>
+<div class="font-inter text-sm text-safegrid-text">
+<span class="font-semibold text-safegrid-primary">Chief Admin (UID: adm_01)</span> accessed image.
+                                    </div>
+</div>
+</div>
+<!-- Log Entry 2 -->
+<div class="flex gap-4 items-start group">
+<div class="w-10 h-10 rounded-full bg-blue-50 border-2 border-white flex items-center justify-center z-10 shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-safegrid-teal" style="font-variation-settings: 'FILL' 1;">visibility</span>
+</div>
+<div class="flex-1 pt-1">
+<div class="font-poppins font-semibold text-safegrid-secondary text-sm mb-1">10:12:30 PM</div>
+<div class="font-inter text-sm text-safegrid-text">
+<span class="font-semibold text-safegrid-primary">Responder Dave (UID: resp_04)</span> accessed image.
+                                    </div>
+</div>
+</div>
+<!-- Log Entry 3 -->
+<div class="flex gap-4 items-start group">
+<div class="w-10 h-10 rounded-full bg-safegrid-primary text-white border-2 border-white flex items-center justify-center z-10 shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">upload</span>
+</div>
+<div class="flex-1 pt-1">
+<div class="font-poppins font-semibold text-safegrid-secondary text-sm mb-1">10:10:50 PM</div>
+<div class="font-inter text-sm text-safegrid-text">
+<span class="font-semibold text-safegrid-primary">System Intake Engine</span> uploaded file.
+                                    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-safegrid-primary text-white mt-auto">
+<div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-safegrid-teal">security</span>
+<span class="font-poppins font-semibold">SafeGrid Operations</span>
+</div>
+<div class="flex gap-6 font-inter text-sm text-gray-300">
+<a class="hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors" href="#">Support</a>
+</div>
+<div class="font-inter text-sm text-gray-400">
+            © 2024 SafeGrid. All rights reserved.
+        </div>
+</div>
+</footer>
+</body></html>

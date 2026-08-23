@@ -9,6 +9,7 @@ import Link from 'next/link';
 export default function LoginPage() {
   const [email, setEmail] = useState('reporter@safegrid.demo');
   const [password, setPassword] = useState('password123');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -30,107 +31,148 @@ export default function LoginPage() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       toast.success('Authenticated successfully');
-      router.push('/');
+      router.push('/dashboard');
     } catch {
       // Demo simulated login fallback
       toast.success(`Demo mode: Signed in as ${email.split('@')[0]}`);
-      router.push('/');
+      router.push('/dashboard');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center p-4 py-12">
-      <div className="w-full max-w-md bg-[#ffffff] border border-[#e2ebdf] rounded-3xl p-6 md:p-8 shadow-sm space-y-6 animate-fade-in">
-        {/* Header */}
-        <div className="text-center space-y-2">
-          <img src="/logo.png" alt="SafeGrid Logo" className="h-12 w-12 mx-auto object-contain" />
-          <h1 className="text-2xl font-bold text-[#161d16] tracking-tight">
-            Sign In to SafeGrid
-          </h1>
-          <p className="text-xs text-[#5b403f]">
-            Access incident reporting, live spatial telemetry, and dispatch operations.
-          </p>
+    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
+      {/* ─── TOP BAR ─────────────────────────────────────────────── */}
+      <header style={{
+        background: 'var(--card)', borderBottom: '1px solid var(--border)',
+        height: '60px', display: 'flex', alignItems: 'center',
+        justifyContent: 'space-between', padding: '0 24px',
+        boxShadow: 'var(--shadow-sm)',
+      }}>
+        <Link href="/" className="btn btn-outline" style={{ padding: '6px 14px', fontSize: '0.82rem', borderRadius: '8px' }}>
+          ← Back to Home
+        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span style={{ fontSize: '18px' }}>🛡️</span>
+          <span style={{ fontWeight: 800, color: 'var(--navy)', fontSize: '1rem' }}>SafeGrid</span>
         </div>
+        <Link href="/status" style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--teal)' }}>
+          Public Status
+        </Link>
+      </header>
 
-        {/* Quick Role Fillers */}
-        <div className="bg-[#f3fcf0] p-3.5 rounded-2xl border border-[#dce5d9] space-y-2">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5b403f] block">
-            Demo Credentials Selector
-          </span>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => handleQuickLogin('reporter')}
-              className="py-1.5 px-2 bg-[#ffffff] hover:bg-[#edf6ea] border border-[#d4ddd1] rounded-xl text-xs font-semibold text-[#161d16] text-center transition-colors"
-            >
-              👤 Reporter
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickLogin('responder')}
-              className="py-1.5 px-2 bg-[#ffffff] hover:bg-[#edf6ea] border border-[#d4ddd1] rounded-xl text-xs font-semibold text-[#2b6485] text-center transition-colors"
-            >
-              🚓 Responder
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickLogin('admin')}
-              className="py-1.5 px-2 bg-[#ffffff] hover:bg-[#edf6ea] border border-[#d4ddd1] rounded-xl text-xs font-semibold text-[#b7102a] text-center transition-colors"
-            >
-              ⚙️ Admin
-            </button>
-          </div>
-        </div>
-
-        {/* Form */}
-        <form onSubmit={handleSignIn} className="space-y-4">
-          <div>
-            <label className="text-xs font-semibold text-[#5b403f] block mb-1">
-              Email Address
-            </label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full bg-[#f3fcf0] border border-[#dce5d9] rounded-xl p-3 text-sm text-[#161d16] focus:outline-none focus:border-[#2b6485]"
-            />
+      {/* ─── CONTENT ─────────────────────────────────────────────── */}
+      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 16px' }}>
+        <div className="card fade-in" style={{ width: '100%', maxWidth: '440px', padding: '32px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          {/* Header */}
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: '2rem', marginBottom: '8px' }}>🛡️</div>
+            <h1 style={{ fontSize: '1.5rem', fontWeight: 900, color: 'var(--navy)', marginBottom: '6px' }}>
+              Sign In to SafeGrid
+            </h1>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-2)', lineHeight: 1.5, margin: 0 }}>
+              Access incident intake, spatial telemetry, and dispatch operations.
+            </p>
           </div>
 
-          <div>
-            <label className="text-xs font-semibold text-[#5b403f] block mb-1">
-              Password
-            </label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="w-full bg-[#f3fcf0] border border-[#dce5d9] rounded-xl p-3 text-sm text-[#161d16] focus:outline-none focus:border-[#2b6485]"
-            />
+          {/* Quick Role Fillers */}
+          <div style={{ background: 'var(--surface-2)', padding: '14px', borderRadius: '10px', border: '1px solid var(--border)' }}>
+            <span style={{ fontSize: '0.68rem', fontFamily: 'monospace', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--muted)', display: 'block', marginBottom: '8px' }}>
+              Demo Quick Credentials
+            </span>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('reporter')}
+                className="btn btn-outline"
+                style={{ padding: '8px 4px', fontSize: '0.75rem', fontWeight: 700, borderRadius: '6px' }}
+              >
+                👤 Reporter
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('responder')}
+                className="btn btn-teal"
+                style={{ padding: '8px 4px', fontSize: '0.75rem', fontWeight: 700, borderRadius: '6px' }}
+              >
+                🚓 Responder
+              </button>
+              <button
+                type="button"
+                onClick={() => handleQuickLogin('admin')}
+                className="btn btn-primary"
+                style={{ padding: '8px 4px', fontSize: '0.75rem', fontWeight: 700, borderRadius: '6px' }}
+              >
+                ⚙️ Admin
+              </button>
+            </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-[#b7102a] hover:bg-[#db313f] text-white py-3 rounded-xl font-bold text-sm shadow-xs active:scale-98 transition-all flex items-center justify-center gap-2"
-          >
-            {loading ? (
-              <span className="animate-spin material-symbols-outlined text-[18px]">progress_activity</span>
-            ) : (
-              <span>Sign In to SafeGrid</span>
-            )}
-          </button>
-        </form>
+          {/* Form */}
+          <form onSubmit={handleSignIn} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            <div>
+              <label style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--navy)', display: 'block', marginBottom: '6px' }}>
+                Email Address
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="sg-input"
+                style={{ padding: '10px 14px', fontSize: '0.875rem' }}
+              />
+            </div>
 
-        <div className="text-center pt-2 border-t border-[#e2ebdf]">
-          <Link href="/status" className="text-xs font-semibold text-[#2b6485] hover:underline">
-            View public campus safety status →
-          </Link>
+            <div>
+              <label style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--navy)', display: 'block', marginBottom: '6px' }}>
+                Password
+              </label>
+              <div style={{ position: 'relative' }}>
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  className="sg-input"
+                  style={{ padding: '10px 42px 10px 14px', fontSize: '0.875rem' }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  style={{
+                    position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)',
+                    background: 'none', border: 'none', cursor: 'pointer', fontSize: '15px',
+                    color: 'var(--muted)', padding: '4px',
+                  }}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  {showPassword ? '👁️' : '🔒'}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="btn btn-danger"
+              style={{
+                width: '100%', padding: '12px', fontSize: '0.9rem',
+                fontWeight: 800, borderRadius: '8px', marginTop: '4px',
+              }}
+            >
+              {loading ? 'Authenticating...' : 'Sign In to SafeGrid'}
+            </button>
+          </form>
+
+          <div style={{ textAlign: 'center', paddingTop: '12px', borderTop: '1px solid var(--border)' }}>
+            <Link href="/status" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--teal)' }}>
+              View public campus safety status →
+            </Link>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

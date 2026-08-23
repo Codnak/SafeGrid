@@ -10,11 +10,11 @@ interface Props {
   showClaimButton?: boolean;
 }
 
-const SEVERITY_BARS: Record<Severity, string> = {
-  critical: 'bg-[#E63946]',
-  high: 'bg-[#F59E0B]',
-  medium: 'bg-[#FBBF24]',
-  low: 'bg-[#64748B]',
+const SEVERITY_COLORS: Record<Severity, { bar: string; badgeBg: string; badgeText: string }> = {
+  critical: { bar: '#c8102e', badgeBg: '#fee2e2', badgeText: '#c8102e' },
+  high:     { bar: '#d97706', badgeBg: '#fef3c7', badgeText: '#d97706' },
+  medium:   { bar: '#2563eb', badgeBg: '#dbeafe', badgeText: '#2563eb' },
+  low:      { bar: '#16a34a', badgeBg: '#d1fae5', badgeText: '#16a34a' },
 };
 
 function formatTimeAgo(date: Date): string {
@@ -26,45 +26,93 @@ function formatTimeAgo(date: Date): string {
 }
 
 export default function IncidentCard({ incident, isSelected, onClick, onClaim, showClaimButton }: Props) {
-  const barColor = SEVERITY_BARS[incident.severity] || 'bg-[#64748B]';
+  const sev = SEVERITY_COLORS[incident.severity] || SEVERITY_COLORS.low;
 
   return (
     <div
       onClick={onClick}
-      className={`relative pl-3.5 pr-3 py-3 rounded-xl border transition-all cursor-pointer flex flex-col gap-1.5 overflow-hidden ${
-        isSelected
-          ? 'bg-[#ffffff] border-[#b7102a] shadow-sm ring-1 ring-[#b7102a]/20'
-          : 'bg-[#ffffff] border-[#e2ebdf] hover:border-[#8f6f6e]/40 hover:bg-[#edf6ea]/50'
-      }`}
+      style={{
+        position: 'relative',
+        padding: '12px 14px 12px 16px',
+        borderRadius: '10px',
+        border: isSelected ? '2px solid var(--navy)' : '1px solid var(--border)',
+        background: isSelected ? '#ffffff' : '#ffffff',
+        boxShadow: isSelected ? '0 4px 12px rgba(15,32,68,0.12)' : '0 1px 3px rgba(15,32,68,0.04)',
+        cursor: 'pointer',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '6px',
+        transition: 'all 0.15s ease',
+        overflow: 'hidden',
+      }}
+      onMouseEnter={(e) => {
+        if (!isSelected) {
+          e.currentTarget.style.borderColor = 'var(--teal)';
+          e.currentTarget.style.transform = 'translateY(-1px)';
+        }
+      }}
+      onMouseLeave={(e) => {
+        if (!isSelected) {
+          e.currentTarget.style.borderColor = 'var(--border)';
+          e.currentTarget.style.transform = 'none';
+        }
+      }}
     >
-      {/* 4px Vertical Severity Bar on the leading edge */}
-      <div className={`absolute top-0 bottom-0 left-0 w-1.5 ${barColor}`} />
+      {/* Vertical Severity Indicator */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          bottom: 0,
+          left: 0,
+          width: '5px',
+          background: sev.bar,
+        }}
+      />
 
       {/* Top Header */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-base">{CATEGORY_ICONS[incident.category] || '⚠️'}</span>
-          <span className="font-bold text-xs text-[#161d16] truncate">
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+          <span style={{ fontSize: '16px' }}>{CATEGORY_ICONS[incident.category] || '⚠️'}</span>
+          <span style={{ fontWeight: 700, fontSize: '0.82rem', color: 'var(--navy)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {CATEGORY_LABELS[incident.category]}
           </span>
         </div>
-        <span className="font-mono text-[10px] text-[#5b403f] flex-shrink-0">
+        <span style={{ fontSize: '0.72rem', color: 'var(--muted)', fontFamily: 'monospace', flexShrink: 0 }}>
           {formatTimeAgo(incident.createdAt)}
         </span>
       </div>
 
       {/* Description */}
-      <p className="text-xs text-[#5b403f] line-clamp-2 leading-relaxed font-normal">
+      <p style={{
+        fontSize: '0.78rem',
+        color: 'var(--text-2)',
+        lineHeight: 1.45,
+        margin: 0,
+        display: '-webkit-box',
+        WebkitLineClamp: 2,
+        WebkitBoxOrient: 'vertical',
+        overflow: 'hidden',
+      }}>
         {incident.description}
       </p>
 
       {/* Meta Footer */}
-      <div className="flex items-center justify-between gap-1.5 mt-1 pt-1.5 border-t border-[#e2ebdf]/60 flex-wrap">
-        <span className="text-[11px] font-mono font-medium text-[#2b6485]">
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '8px',
+        marginTop: '2px',
+        paddingTop: '6px',
+        borderTop: '1px solid var(--surface-2)',
+        flexWrap: 'wrap',
+      }}>
+        <span style={{ fontSize: '0.72rem', color: 'var(--teal)', fontWeight: 600 }}>
           📍 {ZONE_LABELS[incident.campusZone || 'academic_block_a']}
         </span>
 
-        <div className="flex items-center gap-2">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
           {incident.slaDeadline && incident.status !== 'resolved' && (
             <SLATimer deadline={incident.slaDeadline} />
           )}
@@ -75,7 +123,20 @@ export default function IncidentCard({ incident, isSelected, onClick, onClaim, s
                 e.stopPropagation();
                 onClaim?.();
               }}
-              className="px-2.5 py-1 bg-[#b7102a] hover:bg-[#db313f] text-white rounded-lg font-bold text-[10px] shadow-xs active:scale-95 transition-all"
+              style={{
+                padding: '4px 10px',
+                background: 'var(--red)',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '6px',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                boxShadow: '0 2px 4px rgba(200,16,46,0.25)',
+                transition: 'all 0.15s',
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--red-hover)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--red)'; }}
             >
               Claim
             </button>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeGrid - Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary-blue": "#1a365d",
+            "dark-slate": "#2d3748",
+            "accent-red": "#ef4444",
+            "accent-red-hover": "#dc2626",
+            "teal": "#0891b2",
+            "light-gray": "#f7fafc",
+            "dark-gray": "#4a5568",
+            "border-gray": "#d1d5db"
+          },
+          fontFamily: {
+            "headline": ["Poppins", "Inter", "sans-serif"],
+            "body": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Pulse animation for active emergency button */
+    @keyframes pulse-red {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .btn-pulse {
+      animation: pulse-red 2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-gray text-dark-gray font-body antialiased pb-28">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white border-b border-border-gray shadow-sm flex justify-between items-center px-4 h-16 w-full">
+<button aria-label="Back to Map" class="flex items-center justify-center p-2 rounded-full hover:bg-light-gray active:opacity-80 transition-opacity text-primary-blue">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-headline text-lg font-bold text-primary-blue flex items-center gap-2">
+<img alt="SafeGrid Logo" class="h-8 w-8 object-contain rounded-md" src="https://lh3.googleusercontent.com/aida/AP1WRLt2Egyv-edSEIHxX4CFf2t2H63-niRo2dlym-h_7KAsZJI2cGWb8Ril8WNbljVM-U413gDM0zJFW-O4RaRSuH9BHs0KyG_XwgXunJ-h9PQ04D74zXZJnH9_Nf1ALWeGz1B2cfKGNRk5Ws1BYWcrrhU-c_-fw7vc9bpNmaejDg6Y-4x-oM5RgoBfPGEnH1ZTQ43gkucuoKpJm_0IgH9uoKY1Ejh3NLBINeiDHs2s8vnElTR86u-a3fmE6sI"/>
+<span>SafeGrid</span>
+</div>
+<button class="text-sm font-semibold text-primary-blue hover:text-teal transition-colors">Sign In</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-4 max-w-lg mx-auto flex flex-col gap-6">
+<!-- Title -->
+<h1 class="font-headline text-2xl font-bold text-primary-blue">Submit Emergency Report</h1>
+<!-- 1. Category Selector -->
+<section class="bg-white border border-border-gray rounded-xl shadow-sm p-6 relative overflow-hidden">
+<h2 class="font-headline text-xs text-dark-slate mb-4 uppercase tracking-wider font-semibold">Incident Type</h2>
+<div class="grid grid-cols-2 gap-3">
+<!-- Button 1 -->
+<button class="flex flex-col items-center justify-center p-4 border border-border-gray rounded-lg bg-white hover:bg-light-gray transition-colors group">
+<span class="text-2xl mb-2 text-primary-blue">🩺</span>
+<span class="font-body text-sm text-center text-dark-gray group-hover:text-primary-blue transition-colors">Medical Emergency</span>
+</button>
+<!-- Button 2 (Selected State) -->
+<button class="flex flex-col items-center justify-center p-4 border-2 border-accent-red bg-red-50 rounded-lg transition-colors group relative overflow-hidden shadow-[0_0_15px_rgba(239,68,68,0.2)]">
+<span class="text-2xl mb-2 relative z-10">🔥</span>
+<span class="font-body text-sm text-center font-bold text-accent-red relative z-10">Fire Hazard</span>
+</button>
+<!-- Button 3 -->
+<button class="flex flex-col items-center justify-center p-4 border border-border-gray rounded-lg bg-white hover:bg-light-gray transition-colors group">
+<span class="text-2xl mb-2 text-primary-blue">⚠️</span>
+<span class="font-body text-sm text-center text-dark-gray group-hover:text-primary-blue transition-colors">Harassment</span>
+</button>
+<!-- Button 4 -->
+<button class="flex flex-col items-center justify-center p-4 border border-border-gray rounded-lg bg-white hover:bg-light-gray transition-colors group">
+<span class="text-2xl mb-2 text-primary-blue">🚧</span>
+<span class="font-body text-sm text-center text-dark-gray group-hover:text-primary-blue transition-colors">Unsafe Area</span>
+</button>
+<!-- Button 5 -->
+<button class="flex flex-col items-center justify-center p-4 border border-border-gray rounded-lg bg-white hover:bg-light-gray transition-colors group">
+<span class="text-2xl mb-2 text-primary-blue">🔧</span>
+<span class="font-body text-sm text-center text-dark-gray group-hover:text-primary-blue transition-colors">Infrastructure Failure</span>
+</button>
+<!-- Button 6 -->
+<button class="flex flex-col items-center justify-center p-4 border border-border-gray rounded-lg bg-white hover:bg-light-gray transition-colors group">
+<span class="text-2xl mb-2 text-primary-blue">❓</span>
+<span class="font-body text-sm text-center text-dark-gray group-hover:text-primary-blue transition-colors">Other</span>
+</button>
+</div>
+</section>
+<!-- 2. Description Input -->
+<section class="bg-white border border-border-gray rounded-xl shadow-sm p-6 relative overflow-hidden">
+<div class="flex justify-between items-center mb-3">
+<label class="font-headline text-xs text-dark-slate font-semibold uppercase tracking-wider" for="description">Description</label>
+<!-- Severity Badge (Neutral state initially) -->
+<div class="bg-light-gray text-dark-slate px-2 py-0.5 rounded-full font-mono text-[10px] flex items-center gap-1 border border-border-gray">
+<span class="w-1.5 h-1.5 rounded-full bg-dark-slate"></span>
+             EVALUATING
+           </div>
+</div>
+<textarea class="w-full border border-border-gray bg-white rounded-md p-3 text-sm text-dark-gray focus:border-teal focus:ring-1 focus:ring-teal transition-all resize-none" id="description" placeholder="Describe what is happening (e.g., Smoke visible from 3rd floor lab)..." rows="3"></textarea>
+<div class="flex justify-end mt-2">
+<span class="font-body text-xs text-dark-gray">0/500</span>
+</div>
+</section>
+<!-- 3. Evidence & Anonymity -->
+<section class="bg-white border border-border-gray rounded-xl shadow-sm p-6 relative overflow-hidden flex flex-col gap-5">
+<button class="w-full flex items-center justify-center gap-2 border border-border-gray bg-white hover:bg-light-gray text-dark-slate py-3 rounded-md transition-colors group">
+<span class="material-symbols-outlined text-teal group-hover:scale-110 transition-transform" data-icon="photo_camera" style="font-variation-settings: 'FILL' 1;">photo_camera</span>
+<span class="font-headline text-sm font-semibold">Take or Upload Photo</span>
+</button>
+<div class="flex items-center justify-between pt-4 border-t border-light-gray">
+<div class="flex flex-col">
+<span class="font-headline text-sm font-semibold text-primary-blue">Report Anonymously</span>
+<span class="font-body text-xs text-dark-gray mt-1">Your name and student ID will be hidden from responders.</span>
+</div>
+<!-- Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer flex-shrink-0 ml-4">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-border-gray peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal"></div>
+</label>
+</div>
+</section>
+<!-- 4. Location Verification -->
+<section class="bg-white border border-border-gray rounded-xl shadow-sm p-6 relative overflow-hidden">
+<h2 class="font-headline text-xs text-dark-slate mb-4 font-semibold uppercase tracking-wider">Location</h2>
+<div class="flex items-start gap-3 bg-light-gray p-4 rounded-md border border-border-gray mb-4">
+<span class="material-symbols-outlined text-teal mt-0.5" data-icon="my_location" style="font-variation-settings: 'FILL' 1;">my_location</span>
+<div>
+<div class="font-headline text-sm font-semibold text-primary-blue">Academic Block A</div>
+<div class="font-mono text-xs text-dark-gray mt-1">40.7128° N, 74.0060° W</div>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-body text-xs text-dark-gray mb-2 ml-1" for="campus-zone">Manual Override (If GPS inaccurate)</label>
+<div class="relative">
+<select class="w-full appearance-none border border-border-gray bg-white rounded-md p-3 pr-10 text-sm text-dark-gray focus:border-teal focus:ring-1 focus:ring-teal transition-all" id="campus-zone">
+<option>Select Campus Zone...</option>
+<option selected="">Academic Block A</option>
+<option>Science Quad</option>
+<option>North Dormitories</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-dark-gray pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+</section>
+</main>
+<!-- 5. Action Button (Sticky Bottom) -->
+<div class="fixed bottom-0 left-0 w-full p-4 bg-white/90 backdrop-blur-md border-t border-border-gray z-50 flex flex-col gap-2">
+<!-- Active Submit Button -->
+<button class="w-full bg-accent-red hover:bg-accent-red-hover text-white py-4 rounded-md font-headline font-bold text-base shadow-lg btn-pulse flex justify-center items-center gap-2 active:scale-95 transition-all">
+<span>🚨</span>
+          SUBMIT EMERGENCY REPORT
+      </button>
+</div>
+</body></html>

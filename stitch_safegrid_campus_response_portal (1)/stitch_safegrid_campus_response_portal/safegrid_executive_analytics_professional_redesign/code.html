@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Campus Safety &amp; Risk Analytics Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-blue": "#1a365d",
+                        "dark-slate": "#2d3748",
+                        "accent-red": "#ef4444",
+                        "teal": "#0891b2",
+                        "light-gray": "#f7fafc",
+                        "dark-gray": "#4a5568",
+                        "status-green": "#10b981",
+                        "border-subtle": "#e2e8f0"
+                    },
+                    "borderRadius": {
+                        "md": "0.375rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "pane-utility": "64px",
+                        "margin-desktop": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Poppins"],
+                        "title-lg": ["Poppins"],
+                        "title-md": ["Poppins"],
+                        "label-caps": ["Inter"],
+                        "label-data": ["JetBrains Mono"],
+                        "display-lg": ["Poppins"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-light-gray text-dark-gray min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar -->
+<nav class="bg-white docked full-width top-0 border-b border-border-subtle flex justify-between items-center w-full px-margin-desktop h-pane-utility">
+<div class="flex items-center gap-6">
+<span class="text-title-lg font-title-lg font-bold text-primary-blue">Campus Safety Analytics</span>
+</div>
+<div class="hidden md:flex gap-6 absolute left-1/2 transform -translate-x-1/2">
+<a class="text-dark-gray hover:text-primary-blue transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-primary-blue font-bold border-b-2 border-primary-blue pb-1 transition-all duration-200" href="#">Analytics</a>
+<a class="text-dark-gray hover:text-primary-blue transition-colors duration-200" href="#">Hotspots</a>
+<a class="text-dark-gray hover:text-primary-blue transition-colors duration-200" href="#">Reports</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-dark-gray">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-light-gray border border-border-subtle rounded-full text-sm focus:ring-2 focus:ring-primary-blue outline-none" placeholder="Search..." type="text"/>
+</div>
+</div>
+<button class="text-primary-blue hover:text-accent-red transition-colors duration-200"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-primary-blue hover:text-accent-red transition-colors duration-200"><span class="material-symbols-outlined">settings</span></button>
+<img alt="Executive Profile" class="w-8 h-8 rounded-full border border-border-subtle" data-alt="A professional headshot of an executive in a high-tech control room environment, sharp focus, confident expression. The lighting is bright and modern, casting a clean aesthetic over the scene, featuring corporate tones with a subtle red accent." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChAsxtkDgor7h3YRz32s7QrevjU5itD6M0dDooS7Cp8YUjunubxU0cWWMUTnZyGoncmQ8a8_cChzVwX2F1V4TQIhIh2RlWWQKcvq4jVQie8fqtRjZ0oTNBRjapw_vAuDYEK9_vDzHI2zl5sC3ordoQOT8WJmTU3jA6PpQFx7TWyLaAARWPcRDAFGd4zBy0i_9_f3YegfohDERmn0ZL8EkF2XEAkR1qXEK81gw3Tzj2LmKgdaSTRZcl"/>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-margin-desktop flex flex-col gap-6 max-w-7xl mx-auto w-full">
+<!-- Context Header -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-border-subtle">
+<div>
+<h1 class="text-3xl font-headline-lg font-bold text-primary-blue">Campus Safety &amp; Hotspot Intelligence</h1>
+<p class="text-sm font-body-md text-dark-gray mt-1">Comprehensive risk analytics and operational telemetry.</p>
+</div>
+<div class="flex items-center gap-3">
+<select class="bg-white border border-border-subtle rounded px-3 py-1.5 text-sm font-body-md focus:ring-2 focus:ring-primary-blue outline-none">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+<option>24 Hours</option>
+</select>
+<button class="flex items-center gap-2 bg-accent-red text-white px-4 py-2 rounded-md text-sm font-bold hover:bg-red-600 transition-colors duration-200">
+<span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                    Export Hotspot CSV
+                </button>
+</div>
+</header>
+<!-- KPI Stat Cards (4 columns) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Card 1 -->
+<div class="bg-white border border-border-subtle rounded-lg p-6 shadow-sm hover:-translate-y-1 transition-transform duration-200">
+<div class="text-xs font-label-caps text-dark-gray uppercase mb-2">Total Active Incidents</div>
+<div class="flex items-end gap-3">
+<div class="text-4xl font-display-lg font-bold text-primary-blue">12</div>
+<div class="mb-2 bg-red-100 text-accent-red px-2 py-0.5 rounded-full text-xs font-label-data flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-accent-red"></span> 2 Critical
+                    </div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white border border-border-subtle rounded-lg p-6 shadow-sm hover:-translate-y-1 transition-transform duration-200">
+<div class="text-xs font-label-caps text-dark-gray uppercase mb-2">Avg. Time to Dispatch (T2D)</div>
+<div class="flex items-end gap-3">
+<div class="text-4xl font-display-lg font-bold text-primary-blue">48s</div>
+<div class="mb-2 text-status-green bg-green-100 px-2 py-0.5 rounded text-xs font-label-data">
+                        Target: &lt;60s
+                    </div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border border-border-subtle rounded-lg p-6 shadow-sm hover:-translate-y-1 transition-transform duration-200">
+<div class="text-xs font-label-caps text-dark-gray uppercase mb-2">Avg. Resolution Time</div>
+<div class="flex items-end gap-3">
+<div class="text-4xl font-display-lg font-bold text-primary-blue">14.2</div>
+<div class="mb-2 text-dark-gray text-base font-title-md">mins</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white border border-border-subtle rounded-lg p-6 shadow-sm hover:-translate-y-1 transition-transform duration-200">
+<div class="text-xs font-label-caps text-dark-gray uppercase mb-2 flex justify-between">
+                    SLA Compliance Rate
+                    <span class="material-symbols-outlined text-teal" style="font-size: 16px;">verified</span>
+</div>
+<div class="text-4xl font-display-lg font-bold text-primary-blue mb-2">96.4%</div>
+<div class="w-full bg-light-gray rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary-blue h-1.5 rounded-full" style="width: 96.4%"></div>
+</div>
+</div>
+</section>
+<!-- Charts Grid (2 columns) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+<!-- Left Section: Incidents by Category -->
+<div class="bg-white border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col h-full hover:-translate-y-1 transition-transform duration-200">
+<h2 class="text-lg font-title-md font-semibold text-dark-slate mb-6">Incidents by Category</h2>
+<div class="space-y-4 flex-1">
+<!-- Infrastructure -->
+<div>
+<div class="flex justify-between text-sm font-body-md mb-1">
+<span>Infrastructure</span>
+<span class="font-label-data text-xs font-semibold">15</span>
+</div>
+<div class="w-full bg-light-gray h-3 rounded overflow-hidden">
+<div class="bg-yellow-500 h-full" style="width: 45%"></div>
+</div>
+</div>
+<!-- Medical -->
+<div>
+<div class="flex justify-between text-sm font-body-md mb-1">
+<span>Medical</span>
+<span class="font-label-data text-xs font-semibold">8</span>
+</div>
+<div class="w-full bg-light-gray h-3 rounded overflow-hidden">
+<div class="bg-orange-500 h-full" style="width: 24%"></div>
+</div>
+</div>
+<!-- Unsafe Areas -->
+<div>
+<div class="flex justify-between text-sm font-body-md mb-1">
+<span>Unsafe Areas</span>
+<span class="font-label-data text-xs font-semibold">6</span>
+</div>
+<div class="w-full bg-light-gray h-3 rounded overflow-hidden">
+<div class="bg-slate-500 h-full" style="width: 18%"></div>
+</div>
+</div>
+<!-- Fire -->
+<div>
+<div class="flex justify-between text-sm font-body-md mb-1">
+<span>Fire</span>
+<span class="font-label-data text-xs font-semibold">4</span>
+</div>
+<div class="w-full bg-light-gray h-3 rounded overflow-hidden">
+<div class="bg-accent-red h-full" style="width: 12%"></div>
+</div>
+</div>
+<!-- Harassment -->
+<div>
+<div class="flex justify-between text-sm font-body-md mb-1">
+<span>Harassment</span>
+<span class="font-label-data text-xs font-semibold">2</span>
+</div>
+<div class="w-full bg-light-gray h-3 rounded overflow-hidden">
+<div class="bg-primary-blue h-full" style="width: 6%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Section: Repeat Hotspot Intelligence -->
+<div class="bg-white border border-border-subtle rounded-lg shadow-sm overflow-hidden flex flex-col h-full hover:-translate-y-1 transition-transform duration-200">
+<div class="p-6 border-b border-border-subtle">
+<h2 class="text-lg font-title-md font-semibold text-dark-slate">Repeat Hotspot Intelligence (M8)</h2>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-light-gray text-xs font-label-caps text-dark-gray uppercase border-b border-border-subtle">
+<th class="p-4 font-semibold">Zone Name</th>
+<th class="p-4 font-semibold">30-Day Count</th>
+<th class="p-4 font-semibold">Dominant Hazard</th>
+<th class="p-4 font-semibold">Trend</th>
+<th class="p-4 font-semibold">Action</th>
+</tr>
+</thead>
+<tbody class="text-sm font-body-md">
+<tr class="border-b border-border-subtle hover:bg-light-gray transition-colors">
+<td class="p-4 font-medium text-dark-slate">Hostel Block B</td>
+<td class="p-4 font-label-data text-xs">24</td>
+<td class="p-4">
+<span class="bg-white px-2 py-1 rounded text-xs border border-border-subtle">Infrastructure</span>
+</td>
+<td class="p-4 text-accent-red font-bold flex items-center gap-1">
+                                    ▲ +20%
+                                </td>
+<td class="p-4">
+<button class="text-teal hover:text-cyan-700 flex items-center gap-1 font-semibold transition-colors duration-200">
+                                        View <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</button>
+</td>
+</tr>
+<tr class="bg-white border-b border-border-subtle hover:bg-light-gray transition-colors">
+<td class="p-4 font-medium text-dark-slate">North Parking Lot</td>
+<td class="p-4 font-label-data text-xs">18</td>
+<td class="p-4">
+<span class="bg-white px-2 py-1 rounded text-xs border border-border-subtle">Unsafe Areas</span>
+</td>
+<td class="p-4 text-status-green font-bold flex items-center gap-1">
+                                    ▼ -10%
+                                </td>
+<td class="p-4">
+<button class="text-teal hover:text-cyan-700 flex items-center gap-1 font-semibold transition-colors duration-200">
+                                        View <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</button>
+</td>
+</tr>
+<tr class="border-b border-border-subtle hover:bg-light-gray transition-colors">
+<td class="p-4 font-medium text-dark-slate">Science Labs Wing</td>
+<td class="p-4 font-label-data text-xs">11</td>
+<td class="p-4">
+<span class="bg-white px-2 py-1 rounded text-xs border border-border-subtle">Fire</span>
+</td>
+<td class="p-4 text-accent-red font-bold flex items-center gap-1">
+                                    ▲ +5%
+                                </td>
+<td class="p-4">
+<button class="text-teal hover:text-cyan-700 flex items-center gap-1 font-semibold transition-colors duration-200">
+                                        View <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</button>
+</td>
+</tr>
+<tr class="bg-white hover:bg-light-gray transition-colors">
+<td class="p-4 font-medium text-dark-slate">Main Library</td>
+<td class="p-4 font-label-data text-xs">5</td>
+<td class="p-4">
+<span class="bg-white px-2 py-1 rounded text-xs border border-border-subtle">Medical</span>
+</td>
+<td class="p-4 text-dark-gray font-bold flex items-center gap-1">
+                                    — 0%
+                                </td>
+<td class="p-4">
+<button class="text-teal hover:text-cyan-700 flex items-center gap-1 font-semibold transition-colors duration-200">
+                                        View <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-blue text-white py-6 mt-8">
+<div class="max-w-7xl mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-sm">© 2024 Campus Safety Analytics. All rights reserved.</div>
+<div class="flex gap-6 text-sm">
+<a class="hover:text-teal transition-colors" href="#">About</a>
+<a class="hover:text-teal transition-colors" href="#">Privacy</a>
+<a class="hover:text-teal transition-colors" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>
