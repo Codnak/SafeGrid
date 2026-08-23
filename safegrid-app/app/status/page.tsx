@@ -122,9 +122,9 @@ export default function PublicStatusPage() {
         </h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '32px' }}>
           {[
-            { icon: '🩺', count: status?.activeMedical || 1,  label: 'Medical Assistance',   sub: 'Non-critical medical requests active in health center.' },
-            { icon: '🔧', count: status?.activeInfra || 2,    label: 'Infrastructure Repairs', sub: 'Active facilities maintenance tickets reported.' },
-            { icon: '⚠️', count: status?.activeCritical || 0, label: 'Safety Hazards',        sub: 'Active environmental/perimeter alerts.' },
+            { icon: '🩺', count: status?.activeMedium || 1,   label: 'Medium Severity',      sub: 'Non-critical medical / facility requests active.' },
+            { icon: '🔧', count: status?.activeLow || 2,      label: 'Low / Maintenance',    sub: 'Active facilities maintenance tickets reported.' },
+            { icon: '⚠️', count: status?.activeCritical || 0, label: 'Critical Hazards',     sub: 'Active high-priority environmental / perimeter alerts.' },
           ].map(item => (
             <div key={item.label} className="card fade-in" style={{ padding: '20px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>

@@ -178,22 +178,24 @@ export default function AnalyticsPage() {
                   </thead>
                   <tbody>
                     {hotspots.slice(0, 5).map((hs, i) => (
-                      <tr key={`${hs.zoneKey || 'zone'}-${i}`} style={{ borderBottom: '1px solid var(--surface-2)' }}>
-                        <td style={{ padding: '12px 8px', fontWeight: 700, color: 'var(--navy)' }}>{(hs.zoneKey || '').replace(/_/g, ' ') || 'KIIT Core Zone'}</td>
-                        <td style={{ padding: '12px 8px', color: 'var(--text-2)', fontWeight: 600 }}>{hs.count}</td>
+                      <tr key={`${hs.id}-${i}`} style={{ borderBottom: '1px solid var(--surface-2)' }}>
+                        <td style={{ padding: '12px 8px', fontWeight: 700, color: 'var(--navy)' }}>
+                          {`KIIT Zone (${hs.lat.toFixed(3)}, ${hs.lng.toFixed(3)})`}
+                        </td>
+                        <td style={{ padding: '12px 8px', color: 'var(--text-2)', fontWeight: 600 }}>{hs.incidentCount}</td>
                         <td style={{ padding: '12px 8px' }}>
                           <span className="badge badge-teal">
-                            {hs.dominantCategory || 'General'}
+                            {CATEGORY_LABELS[hs.dominantCategory] || hs.dominantCategory}
                           </span>
                         </td>
                         <td style={{ padding: '12px 8px' }}>
-                          <span style={{ color: i % 3 === 1 ? 'var(--green)' : 'var(--red)', fontWeight: 800, fontSize: '0.8rem' }}>
-                            {i % 3 === 1 ? '▼ -10%' : `▲ +${(i + 1) * 5}%`}
+                          <span style={{ color: hs.trendDirection === 'down' ? 'var(--green)' : 'var(--red)', fontWeight: 800, fontSize: '0.8rem' }}>
+                            {hs.trendDirection === 'down' ? '▼ -10%' : '▲ +15%'}
                           </span>
                         </td>
                         <td style={{ padding: '12px 8px' }}>
                           <button
-                            onClick={() => toast.success(`Viewing telemetry for ${(hs.zoneKey || 'zone').replace(/_/g, ' ')}`)}
+                            onClick={() => toast.success(`Viewing telemetry for ${hs.id}`)}
                             className="btn btn-outline"
                             style={{ padding: '4px 10px', fontSize: '0.72rem', borderRadius: '6px' }}
                           >

@@ -69,7 +69,7 @@ export default function MapPage() {
     }
   }, []);
 
-  const criticalAlert = alerts.find(a => a.type === 'proximity' && a.severity === 'critical') || alerts[0];
+  const criticalAlert = alerts.find(a => a.severity === 'critical') || alerts[0];
 
   return (
     <div style={{ display: 'flex', height: '100vh', width: '100vw', overflow: 'hidden', background: 'var(--bg)' }}>
@@ -136,7 +136,7 @@ export default function MapPage() {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ fontSize: '16px' }}>🚨</span>
-              <span><strong>CRITICAL BROADCAST:</strong> {criticalAlert.message || 'Active critical incident in immediate campus perimeter.'}</span>
+              <span><strong>CRITICAL BROADCAST:</strong> Active critical hazard within {criticalAlert.radiusMeters || 500}m perimeter.</span>
             </div>
             <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexShrink: 0 }}>
               <Link href="/dashboard" style={{ color: 'white', textDecoration: 'underline', fontSize: '0.8rem', fontWeight: 700 }}>
