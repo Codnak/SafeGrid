@@ -13,24 +13,22 @@ def create_presentation():
     blank_slide_layout = prs.slide_layouts[6]
 
     # --- COLOR SYSTEM ---
-    BG_DARK       = RGBColor(10, 16, 34)    # #0A1022
-    CARD_BG       = RGBColor(16, 26, 54)    # #101A36
-    CARD_BG_ALT   = RGBColor(22, 36, 74)    # #16244A
-    CARD_BORDER   = RGBColor(38, 58, 110)   # #263A6E
-    HEADER_BG     = RGBColor(14, 22, 46)    # #0E162E
+    BG_DARK       = RGBColor(10, 16, 34)    # #0A1022 - Deep Midnight Navy
+    CARD_BG       = RGBColor(16, 26, 54)    # #101A36 - Elevated Surface
+    CARD_BG_ALT   = RGBColor(22, 36, 74)    # #16244A - Highlight Surface
+    CARD_BORDER   = RGBColor(38, 58, 110)   # #263A6E - Subtle Border
 
-    TEAL          = RGBColor(35, 213, 171)  # #23D5AB
-    CYAN          = RGBColor(0, 242, 254)   # #00F2FE
-    RED           = RGBColor(255, 75, 75)   # #FF4B4B
-    AMBER         = RGBColor(245, 158, 11)  # #F59E0B
-    BLUE          = RGBColor(59, 130, 246)  # #3B82F6
-    PURPLE        = RGBColor(168, 85, 247)  # #A855F7
-    GREEN         = RGBColor(16, 185, 129)  # #10B981
+    TEAL          = RGBColor(35, 213, 171)  # #23D5AB - Electric Teal
+    CYAN          = RGBColor(0, 242, 254)   # #00F2FE - Neon Cyan
+    RED           = RGBColor(255, 75, 75)   # #FF4B4B - Emergency Coral Red
+    AMBER         = RGBColor(245, 158, 11)  # #F59E0B - Alert Amber
+    BLUE          = RGBColor(59, 130, 246)  # #3B82F6 - Tech Blue
+    PURPLE        = RGBColor(168, 85, 247)  # #A855F7 - Purple
+    GREEN         = RGBColor(16, 185, 129)  # #10B981 - Neon Green
 
     TEXT_WHITE    = RGBColor(255, 255, 255)
-    TEXT_MUTED    = RGBColor(148, 163, 184) # #94A3B8
-    TEXT_DIM      = RGBColor(100, 116, 139) # #64748B
-    TEXT_DARK     = RGBColor(15, 32, 68)
+    TEXT_MUTED    = RGBColor(160, 174, 196) # High legibility muted text
+    TEXT_DARK     = RGBColor(10, 16, 34)
 
     def set_slide_background(slide):
         bg = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(13.333), Inches(7.5))
@@ -40,14 +38,14 @@ def create_presentation():
         return bg
 
     def add_header(slide, tag_text, title_text, slide_num):
-        # Top banner line
+        # Top gradient accent bar
         top_bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(13.333), Inches(0.08))
         top_bar.fill.solid()
         top_bar.fill.fore_color.rgb = TEAL
         top_bar.line.fill.background()
 
         # Tag + Number
-        header_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.3), Inches(11.733), Inches(0.4))
+        header_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.28), Inches(11.733), Inches(0.35))
         tf = header_box.text_frame
         tf.word_wrap = True
         tf.margin_left = tf.margin_top = tf.margin_right = tf.margin_bottom = 0
@@ -63,7 +61,7 @@ def create_presentation():
         num_run.font.color.rgb = TEXT_MUTED
 
         # Main Title
-        title_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.65), Inches(11.733), Inches(0.55))
+        title_box = slide.shapes.add_textbox(Inches(0.8), Inches(0.62), Inches(11.733), Inches(0.55))
         tf_t = title_box.text_frame
         tf_t.word_wrap = True
         tf_t.margin_left = tf_t.margin_top = tf_t.margin_right = tf_t.margin_bottom = 0
@@ -87,7 +85,7 @@ def create_presentation():
     top_bar1.line.fill.background()
 
     # Hackathon Tag Pill
-    tag_pill = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(0.6), Inches(4.8), Inches(0.4))
+    tag_pill = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(0.45), Inches(5.2), Inches(0.38))
     tag_pill.fill.solid()
     tag_pill.fill.fore_color.rgb = CARD_BG_ALT
     tag_pill.line.color.rgb = TEAL
@@ -102,7 +100,7 @@ def create_presentation():
     p.font.name = 'Segoe UI'
 
     # Slide number top right
-    snum = s1.shapes.add_textbox(Inches(11.5), Inches(0.6), Inches(1.0), Inches(0.4))
+    snum = s1.shapes.add_textbox(Inches(11.5), Inches(0.45), Inches(1.0), Inches(0.38))
     p = snum.text_frame.paragraphs[0]
     p.text = "01 / 04"
     p.font.size = Pt(11)
@@ -110,86 +108,100 @@ def create_presentation():
     p.font.color.rgb = TEXT_MUTED
     p.alignment = PP_ALIGN.RIGHT
 
-    # Left Hero Box
-    hero_card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.2), Inches(6.8), Inches(5.6))
+    # Left Hero Card
+    hero_card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(1.05), Inches(6.8), Inches(5.95))
     hero_card.fill.solid()
     hero_card.fill.fore_color.rgb = CARD_BG
     hero_card.line.color.rgb = CARD_BORDER
     hero_card.line.width = Pt(1.5)
 
-    tf_hero = hero_card.text_frame
-    tf_hero.word_wrap = True
-    tf_hero.margin_left = tf_hero.margin_right = Inches(0.4)
-    tf_hero.margin_top = Inches(0.4)
+    # Logo image if exists
+    if os.path.exists('logo.png'):
+        try:
+            s1.shapes.add_picture('logo.png', Inches(1.2), Inches(1.35), width=Inches(0.9), height=Inches(0.9))
+        except Exception:
+            pass
 
-    # Team ID Badge
+    # Hero text box
+    tf_hero = s1.shapes.add_textbox(Inches(2.3), Inches(1.25), Inches(5.0), Inches(5.5)).text_frame
+    tf_hero.word_wrap = True
+    tf_hero.margin_left = tf_hero.margin_right = tf_hero.margin_top = tf_hero.margin_bottom = 0
+
     p = tf_hero.paragraphs[0]
-    p.text = "TEAM ID: HA-101-6954  •  KIIT UNIVERSITY"
-    p.font.size = Pt(10)
+    p.text = "TEAM: TRUST ME BRO  •  HA-101-6954"
+    p.font.size = Pt(9.5)
     p.font.bold = True
     p.font.color.rgb = AMBER
     p.font.name = 'Segoe UI'
 
-    # Project Title
     p2 = tf_hero.add_paragraph()
     p2.text = "SafeGrid"
-    p2.font.size = Pt(40)
+    p2.font.size = Pt(36)
     p2.font.bold = True
     p2.font.color.rgb = TEXT_WHITE
     p2.font.name = 'Segoe UI'
-    p2.space_before = Pt(6)
+    p2.space_before = Pt(2)
 
-    # Subtitle
     p3 = tf_hero.add_paragraph()
-    p3.text = "Modular Smart Campus Emergency Response Operating System"
-    p3.font.size = Pt(13)
+    p3.text = "Modular Smart Campus Emergency Response OS"
+    p3.font.size = Pt(12)
     p3.font.bold = True
     p3.font.color.rgb = CYAN
     p3.font.name = 'Segoe UI'
-    p3.space_before = Pt(4)
+    p3.space_before = Pt(2)
 
-    # Tagline quote block
-    p4 = tf_hero.add_paragraph()
-    p4.text = '“Report. Route. Resolve. In seconds.”'
-    p4.font.size = Pt(14)
-    p4.font.italic = True
-    p4.font.bold = True
-    p4.font.color.rgb = TEXT_WHITE
-    p4.font.name = 'Segoe UI'
-    p4.space_before = Pt(14)
+    # Tagline quote pill
+    quote_card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(1.2), Inches(2.95), Inches(6.0), Inches(0.85))
+    quote_card.fill.solid()
+    quote_card.fill.fore_color.rgb = CARD_BG_ALT
+    quote_card.line.color.rgb = TEAL
+    quote_card.line.width = Pt(1)
+    tf_q = quote_card.text_frame
+    tf_q.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf_q.margin_left = tf_q.margin_right = Inches(0.2)
+    p_q = tf_q.paragraphs[0]
+    p_q.text = '“Report. Route. Resolve. In seconds.”'
+    p_q.font.size = Pt(13)
+    p_q.font.bold = True
+    p_q.font.italic = True
+    p_q.font.color.rgb = TEXT_WHITE
+    p_q.font.name = 'Segoe UI'
+    p_q.alignment = PP_ALIGN.CENTER
 
-    # Description
-    p5 = tf_hero.add_paragraph()
-    p5.text = "An end-to-end emergency mesh engineered with microservice modularity. Features real-time geospatial radar, sub-60s SLA dispatch state machine, and a tradable B2B safety marketplace."
-    p5.font.size = Pt(10.5)
-    p5.font.color.rgb = TEXT_MUTED
-    p5.font.name = 'Segoe UI'
-    p5.space_before = Pt(10)
+    # Lower hero details
+    tf_det = s1.shapes.add_textbox(Inches(1.2), Inches(4.0), Inches(6.0), Inches(2.8)).text_frame
+    tf_det.word_wrap = True
+    tf_det.margin_left = tf_det.margin_right = tf_det.margin_top = tf_det.margin_bottom = 0
 
-    # Tech Stack Badges
-    p6 = tf_hero.add_paragraph()
-    p6.text = "TECH STACK:  Next.js 16  •  TypeScript  •  Firebase  •  Leaflet GIS  •  PWA"
-    p6.font.size = Pt(9.5)
-    p6.font.bold = True
-    p6.font.color.rgb = TEAL
-    p6.font.name = 'Segoe UI'
-    p6.space_before = Pt(18)
+    p_d1 = tf_det.paragraphs[0]
+    p_d1.text = "High-stakes campus emergency response mesh built with microservice modularity. Integrates live spatial radar, automated sub-60s SLA dispatch, and a tradable B2B safety module marketplace."
+    p_d1.font.size = Pt(10)
+    p_d1.font.color.rgb = TEXT_MUTED
+    p_d1.font.name = 'Segoe UI'
 
-    p7 = tf_hero.add_paragraph()
-    p7.text = "🔗 GitHub: github.com/Codnak/SafeGrid  (Live & Open Source)"
-    p7.font.size = Pt(9.5)
-    p7.font.bold = True
-    p7.font.color.rgb = TEXT_MUTED
-    p7.font.name = 'Segoe UI'
-    p7.space_before = Pt(6)
+    p_d2 = tf_det.add_paragraph()
+    p_d2.text = "⚡ CORE STACK: Next.js 16 • TypeScript • Firebase • Leaflet GIS • PWA"
+    p_d2.font.size = Pt(9.5)
+    p_d2.font.bold = True
+    p_d2.font.color.rgb = TEAL
+    p_d2.font.name = 'Segoe UI'
+    p_d2.space_before = Pt(14)
+
+    p_d3 = tf_det.add_paragraph()
+    p_d3.text = "🔗 GitHub Repository: github.com/Codnak/SafeGrid  (Fully Verified)"
+    p_d3.font.size = Pt(9.5)
+    p_d3.font.bold = True
+    p_d3.font.color.rgb = CYAN
+    p_d3.font.name = 'Segoe UI'
+    p_d3.space_before = Pt(6)
 
     # Right Team Column
-    team_header = s1.shapes.add_textbox(Inches(8.0), Inches(1.2), Inches(4.5), Inches(0.4))
+    team_header = s1.shapes.add_textbox(Inches(8.0), Inches(1.05), Inches(4.5), Inches(0.35))
     p = team_header.text_frame.paragraphs[0]
-    p.text = "TEAM: TRUST ME BRO"
-    p.font.size = Pt(13)
+    p.text = "CORE TEAM MEMBERS"
+    p.font.size = Pt(11)
     p.font.bold = True
-    p.font.color.rgb = TEXT_WHITE
+    p.font.color.rgb = AMBER
     p.font.name = 'Segoe UI'
 
     members = [
@@ -199,15 +211,15 @@ def create_presentation():
     ]
 
     for idx, (name, role, initials, color, desc) in enumerate(members):
-        y_pos = Inches(1.7 + idx * 1.7)
-        card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.0), y_pos, Inches(4.5), Inches(1.5))
+        y_pos = Inches(1.45 + idx * 1.8)
+        card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.0), y_pos, Inches(4.5), Inches(1.6))
         card.fill.solid()
         card.fill.fore_color.rgb = CARD_BG
         card.line.color.rgb = CARD_BORDER
         card.line.width = Pt(1)
 
         # Avatar pill
-        avatar = s1.shapes.add_shape(MSO_SHAPE.OVAL, Inches(8.2), y_pos + Inches(0.25), Inches(0.8), Inches(0.8))
+        avatar = s1.shapes.add_shape(MSO_SHAPE.OVAL, Inches(8.25), y_pos + Inches(0.3), Inches(0.85), Inches(0.85))
         avatar.fill.solid()
         avatar.fill.fore_color.rgb = color
         avatar.line.fill.background()
@@ -215,13 +227,13 @@ def create_presentation():
         tf_av.vertical_anchor = MSO_ANCHOR.MIDDLE
         p = tf_av.paragraphs[0]
         p.text = initials
-        p.font.size = Pt(12)
+        p.font.size = Pt(13)
         p.font.bold = True
         p.font.color.rgb = TEXT_DARK
         p.alignment = PP_ALIGN.CENTER
 
         # Member Info
-        info = s1.shapes.add_textbox(Inches(9.15), y_pos + Inches(0.18), Inches(3.2), Inches(1.2))
+        info = s1.shapes.add_textbox(Inches(9.25), y_pos + Inches(0.2), Inches(3.1), Inches(1.25))
         tf_info = info.text_frame
         tf_info.word_wrap = True
         tf_info.margin_left = tf_info.margin_top = tf_info.margin_right = tf_info.margin_bottom = 0
@@ -257,9 +269,9 @@ def create_presentation():
 
     # 4 Key Metrics Cards (Top Row)
     kpis = [
-        ("48s", "AVG. TIME-TO-DISPATCH", "Target: <60s  •  Real-time sub-minute response", TEAL),
+        ("48s", "AVG. TIME-TO-DISPATCH", "Target: <60s  •  Sub-minute response", TEAL),
         ("96.4%", "SLA COMPLIANCE RATE", "Automated dynamic escalation tracking", GREEN),
-        ("500m", "PROXIMITY PUSH RADIUS", "Automated geofenced mass campus alert", RED),
+        ("500m", "PROXIMITY PUSH RADIUS", "Automated geofenced campus alert", RED),
         ("14.2m", "AVG. RESOLUTION TIME", "Closure & verified incident resolution", CYAN),
     ]
 
@@ -562,18 +574,11 @@ def create_presentation():
         p3.space_before = Pt(4)
 
     # Right Column: 8 MODULES WE SELL
-    c_sell = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(5.5), Inches(1.35), Inches(7.033), Inches(5.65))
-    c_sell.fill.solid()
-    c_sell.fill.fore_color.rgb = CARD_BG
-    c_sell.line.color.rgb = CARD_BORDER
-    c_sell.line.width = Pt(1)
-
-    tf_sell = c_sell.text_frame
-    tf_sell.word_wrap = True
-    tf_sell.margin_left = tf_sell.margin_right = Inches(0.3)
-    tf_sell.margin_top = Inches(0.25)
-
-    p = tf_sell.paragraphs[0]
+    # Header for Sell Side
+    sell_header = s4.shapes.add_textbox(Inches(5.5), Inches(1.35), Inches(7.033), Inches(0.35))
+    tf_sh = sell_header.text_frame
+    tf_sh.margin_left = tf_sh.margin_right = tf_sh.margin_top = tf_sh.margin_bottom = 0
+    p = tf_sh.paragraphs[0]
     p.text = "🏪 8 TRADABLE MODULES WE SELL (STANDALONE APIS)"
     p.font.size = Pt(11)
     p.font.bold = True
@@ -582,36 +587,43 @@ def create_presentation():
 
     # 4x2 Grid of Modules
     modules_sell = [
-        ("M1: GridReport", "$299/mo", "Incident intake & keyword triage engine"),
-        ("M2: GridPulse", "$499/mo", "Live map & 500m geofence broadcast"),
-        ("M3: GridOps", "$899/mo", "Responder CAD & SLA state machine"),
-        ("M4: GridVault", "$599/mo", "Evidence locker & chain-of-custody log"),
-        ("M5: GridEscalate", "$349/mo", "Dynamic SLA breach auto-escalation"),
-        ("M6: GridTrust", "$199/mo", "Reporter reputation & anti-spam engine"),
-        ("M7: GridStatus", "$449/mo", "Public safety sentinel & embed widget"),
-        ("M8: GridForecast", "$1,299/mo", "Hotspot intelligence & risk export"),
+        ("M1: GridReport", "$299/mo", "Incident intake & keyword triage engine", RED),
+        ("M2: GridPulse", "$499/mo", "Live map & 500m geofence broadcast", CYAN),
+        ("M3: GridOps", "$899/mo", "Responder CAD & SLA state machine", TEAL),
+        ("M4: GridVault", "$599/mo", "Evidence locker & chain-of-custody log", PURPLE),
+        ("M5: GridEscalate", "$349/mo", "Dynamic SLA breach auto-escalation", RED),
+        ("M6: GridTrust", "$199/mo", "Reporter reputation & anti-spam engine", GREEN),
+        ("M7: GridStatus", "$449/mo", "Public safety sentinel & embed widget", CYAN),
+        ("M8: GridForecast", "$1,299/mo", "Hotspot intelligence & risk export", AMBER),
     ]
 
-    for idx, (m_name, price, m_desc) in enumerate(modules_sell):
+    for idx, (m_name, price, m_desc, border_color) in enumerate(modules_sell):
         col = idx % 2
         row = idx // 2
-        m_x = Inches(5.7 + col * 3.35)
-        m_y = Inches(1.85 + row * 1.22)
+        m_x = Inches(5.5 + col * 3.55)
+        m_y = Inches(1.8 + row * 1.3)
 
-        m_box = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, m_x, m_y, Inches(3.2), Inches(1.1))
+        m_box = s4.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, m_x, m_y, Inches(3.45), Inches(1.18))
         m_box.fill.solid()
-        m_box.fill.fore_color.rgb = CARD_BG_ALT
+        m_box.fill.fore_color.rgb = CARD_BG
         m_box.line.color.rgb = CARD_BORDER
         m_box.line.width = Pt(1)
 
+        # Left accent pill strip
+        strip = s4.shapes.add_shape(MSO_SHAPE.RECTANGLE, m_x, m_y, Inches(0.06), Inches(1.18))
+        strip.fill.solid()
+        strip.fill.fore_color.rgb = border_color
+        strip.line.fill.background()
+
         tf_m = m_box.text_frame
         tf_m.word_wrap = True
-        tf_m.margin_left = tf_m.margin_right = Inches(0.15)
-        tf_m.margin_top = Inches(0.1)
+        tf_m.margin_left = Inches(0.2)
+        tf_m.margin_right = Inches(0.15)
+        tf_m.margin_top = Inches(0.12)
 
         p = tf_m.paragraphs[0]
         p.text = m_name
-        p.font.size = Pt(10)
+        p.font.size = Pt(10.5)
         p.font.bold = True
         p.font.color.rgb = TEXT_WHITE
         p.font.name = 'Segoe UI'
@@ -619,18 +631,18 @@ def create_presentation():
         price_run = p.add_run()
         price_run.text = f"  ({price})"
         price_run.font.bold = True
-        price_run.font.color.rgb = TEAL
+        price_run.font.color.rgb = border_color
 
         p2 = tf_m.add_paragraph()
         p2.text = m_desc
-        p2.font.size = Pt(8)
+        p2.font.size = Pt(8.5)
         p2.font.color.rgb = TEXT_MUTED
         p2.font.name = 'Segoe UI'
         p2.space_before = Pt(3)
 
     prs.save("SafeGrid.pptx")
     prs.save("SafeGrid_TRUST_ME_BRO_Presentation.pptx")
-    print("Successfully generated SafeGrid.pptx and SafeGrid_TRUST_ME_BRO_Presentation.pptx!")
+    print("Successfully regenerated polished presentation!")
 
 if __name__ == '__main__':
     create_presentation()
